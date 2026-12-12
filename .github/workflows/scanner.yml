@@ -1,0 +1,65 @@
+name: Crypto Signal Scanner
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/scanner.yml'
+
+concurrency:
+  group: crypto-scanner
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Scan crypto market
+        run: python -m scanner.main
+
+      - name: Validate data
+        run: python -m scanner.validate_data
+
+      - name: Save signals
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data frontend
+          if ! git diff --cached --quiet; then
+            git commit -m "Update crypto signals"
+            git push
+          fi
+
+      - name: Upload dashboard
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: frontend
+
+  deploy:
+    needs: scan
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+
+    steps:
+      - name: Publish dashboard
+        uses: actions/deploy-pages@v4
