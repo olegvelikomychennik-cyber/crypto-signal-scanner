@@ -54,8 +54,8 @@ def build(frontend_dir: Optional[Path] = None, data_dir: Optional[Path] = None) 
     banner = (
         '<div style="margin:0;padding:9px 16px;background:#3b2f11;color:#ffd166;'
         "font:600 12px/1.4 'Segoe UI',system-ui,sans-serif;text-align:center;\">"
-        "OFFLINE SNAPSHOT MODE — data embedded at build time. Live prices still "
-        "refresh in-browser when reachable. Host over HTTP for auto-refreshing data.</div>"
+        "АВТОНОМНЫЙ СНИМОК — данные встроены при сборке. Актуальные цены обновляются "
+        "в браузере при наличии соединения. Для автообновления откройте страницу по HTTP.</div>"
     )
     html = html.replace("<body>", "<body>\n" + banner, 1)
 
