@@ -22,25 +22,42 @@ const PRICE_ENDPOINTS = [
 
 const TZ = "Asia/Kuala_Lumpur";
 const $ = (id) => document.getElementById(id);
-const fmtTime = (ms) => ms ? new Date(ms).toLocaleString("en-MY", {
+const fmtTime = (ms) => ms ? new Date(ms).toLocaleString("ru-RU", {
   timeZone: TZ, hour12: false, day: "2-digit", month: "short",
   hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "—";
-const fmtClock = (ms) => ms ? new Date(ms).toLocaleTimeString("en-MY", {
+const fmtClock = (ms) => ms ? new Date(ms).toLocaleTimeString("ru-RU", {
   timeZone: TZ, hour12: false }) : "—";
 const fmtPrice = (v) => v == null ? "—" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 6 });
 const fmtAgo = (ms) => {
   if (!ms) return "—";
   const s = Math.max(0, (Date.now() - ms) / 1000);
-  if (s < 90) return `${Math.round(s)}s ago`;
-  if (s < 5400) return `${Math.round(s / 60)} min ago`;
-  return `${(s / 3600).toFixed(1)} h ago`;
+  if (s < 90) return `${Math.round(s)} сек. назад`;
+  if (s < 5400) return `${Math.round(s / 60)} мин. назад`;
+  return `${(s / 3600).toFixed(1)} ч назад`;
 };
 const fmtDur = (ms) => {
   if (ms == null) return "—";
   const m = Math.round(ms / 60000);
-  if (m < 60) return `${m}m`;
-  return `${Math.floor(m / 60)}h ${m % 60}m`;
+  if (m < 60) return `${m} мин.`;
+  return `${Math.floor(m / 60)} ч ${m % 60} мин.`;
 };
+
+const UI_LABELS = {
+  HEALTHY: "НОРМА", DEGRADED: "СБОЙ", STALE: "УСТАРЕЛИ", OFFLINE: "НЕТ СВЯЗИ",
+  FAILED: "ОШИБКА", UNKNOWN: "НЕИЗВЕСТНО", OK: "РАБОТАЕТ", FRESH: "АКТУАЛЬНЫЕ",
+  LIVE: "АКТУАЛЬНЫЕ",
+  WAITING_TRIGGER: "ОЖИДАЕТ ТРИГГЕРА", TRIGGERED: "АКТИВЕН",
+  WIN: "ПРИБЫЛЬ", LOSS: "УБЫТОК", EXPIRED: "ИСТЁК", AMBIGUOUS: "НЕОДНОЗНАЧНО",
+  CANCELLED: "ОТМЕНЁН",
+  TRENDING_UP: "ВОСХОДЯЩИЙ ТРЕНД", TRENDING_DOWN: "НИСХОДЯЩИЙ ТРЕНД",
+  RANGING: "БОКОВОЕ ДВИЖЕНИЕ", MIXED: "СМЕШАННЫЙ",
+  bullish: "бычий", bearish: "медвежий", neutral: "нейтральный", unknown: "неизвестно",
+  strong_bullish: "сильно бычий", strong_bearish: "сильно медвежий",
+  bullish_alignment: "бычье согласование", bearish_alignment: "медвежье согласование",
+  DISCOUNT: "ДИСКОНТ", PREMIUM: "ПРЕМИЯ",
+  ASIA: "АЗИЯ", LONDON: "ЛОНДОН", NEW_YORK: "НЬЮ-ЙОРК", OFF: "ВНЕ СЕССИИ",
+};
+const uiLabel = (value) => UI_LABELS[value] || String(value ?? "—").replaceAll("_", " ");
 
 const state = {
   signals: [], status: null, snapshots: [], performance: null, screener: null,
@@ -131,7 +148,7 @@ function renderAll() {
   renderPerformance();
   renderHistory();
   renderLogs();
-  $("ft-version").textContent = state.status?.version ? `engine v${state.status.version}` : "";
+  $("ft-version").textContent = state.status?.version ? `версия движка ${state.status.version}` : "";
 }
 
 /* Health as reported by the last scan is a statement about THAT scan, not
@@ -163,48 +180,48 @@ function renderTopChips() {
   const { level: health, age, stale } = effectiveHealth();
   const chip = $("chip-health");
   chip.textContent =
-    health === "HEALTHY" ? "SYSTEM ONLINE" :
-    health === "DEGRADED" ? "DEGRADED" :
-    health === "STALE" ? "DATA STALE" :
-    health === "OFFLINE" ? "SCANNER OFFLINE" :
-    health === "FAILED" ? "SYSTEM OFFLINE" : "…";
+    health === "HEALTHY" ? "СИСТЕМА РАБОТАЕТ" :
+    health === "DEGRADED" ? "СБОЙ В РАБОТЕ" :
+    health === "STALE" ? "ДАННЫЕ УСТАРЕЛИ" :
+    health === "OFFLINE" ? "СКАНЕР НЕ РАБОТАЕТ" :
+    health === "FAILED" ? "СИСТЕМА НЕ РАБОТАЕТ" : "…";
   chip.className = "chip " + (health === "HEALTHY" ? "chip-ok" :
     (health === "DEGRADED" || health === "STALE") ? "chip-warn" : "chip-bad");
   const last = st?.lastScan?.executedAt;
   // Always show how old the data is, not just when the scan happened -- a
   // bare timestamp reads as "current" to anyone who does not check the date.
   $("chip-lastscan").textContent = last
-    ? `last scan ${fmtClock(last)} MYT · ${fmtAgo(last)}`
-    : "last scan —";
+    ? `последнее сканирование ${fmtClock(last)} MYT · ${fmtAgo(last)}`
+    : "последнее сканирование —";
   const next = st?.nextExpectedScanAt;
-  $("chip-nextscan").textContent = next ? `next ~${fmtClock(next)} MYT` : "next —";
+  $("chip-nextscan").textContent = next ? `следующее ~${fmtClock(next)} MYT` : "следующее —";
   const pm = $("chip-price-mode");
   if (state.liveOk) {
-    pm.textContent = `LIVE PRICE ${fmtClock(state.liveAt)}`;
+    pm.textContent = `АКТУАЛЬНАЯ ЦЕНА ${fmtClock(state.liveAt)}`;
     pm.className = "chip chip-ok";
   } else {
-    pm.textContent = "price: scan snapshot";
+    pm.textContent = "цена: на момент сканирования";
     pm.className = "chip";
   }
   $("data-updated").textContent = state.lastDataUpdate
-    ? `Last data update: ${fmtTime(state.lastDataUpdate)}${state.embeddedLoaded ? " (embedded snapshot — offline file)" : ""}`
-    : "Last data update: —";
+    ? `Обновление данных: ${fmtTime(state.lastDataUpdate)}${state.embeddedLoaded ? " (встроенный снимок — автономный файл)" : ""}`
+    : "Обновление данных: —";
 
   const notice = $("health-notice");
-  const ageTxt = age != null ? fmtDur(age) : "unknown";
+  const ageTxt = age != null ? fmtDur(age) : "неизвестно";
   if (health === "OFFLINE") {
-    notice.textContent = `⛔ No successful scan for ${ageTxt}. The scheduler appears to be stopped — ` +
-      `everything below is a historical snapshot, NOT the current market. Do not act on these levels.`;
+    notice.textContent = `⛔ Успешного сканирования не было ${ageTxt}. Похоже, планировщик остановлен — ` +
+      `всё ниже является историческим снимком, а НЕ текущим состоянием рынка. Не принимайте решения по этим уровням.`;
     notice.classList.remove("hidden");
   } else if (health === "STALE") {
-    notice.textContent = `⚠ Data is ${ageTxt} old (scans are expected every 15 min). ` +
-      `Scheduled runs were delayed or skipped — treat prices and signals as out of date.`;
+    notice.textContent = `⚠ Данные устарели на ${ageTxt} (сканирование ожидается каждые 15 мин.). ` +
+      `Запуски были задержаны или пропущены — цены и сигналы могут быть неактуальны.`;
     notice.classList.remove("hidden");
   } else if (health === "FAILED") {
-    notice.textContent = "⚠ Last scan FAILED — API unreachable. Showing the last successful scan data. No simulated data is ever shown.";
+    notice.textContent = "⚠ ПОСЛЕДНЕЕ сканирование завершилось ошибкой — API недоступен. Показаны данные последнего успешного сканирования. Симулированные данные не используются.";
     notice.classList.remove("hidden");
   } else if (health === "DEGRADED") {
-    notice.textContent = "⚠ Last scan completed with degraded data quality (some symbols failed or data delayed).";
+    notice.textContent = "⚠ Последнее сканирование завершилось с неполными данными (часть символов не обработана или данные задержаны).";
     notice.classList.remove("hidden");
   } else notice.classList.add("hidden");
   document.body.classList.toggle("data-stale", stale);
@@ -214,27 +231,27 @@ function renderStatus() {
   const st = state.status; if (!st) return;
   const ls = st.lastScan || {};
   const eff = effectiveHealth();
-  $("st-system").textContent = eff.level;
+  $("st-system").textContent = uiLabel(eff.level);
   $("st-health-sub").textContent = eff.stale
-    ? `data ${fmtDur(eff.age)} old · scan reported ${st.health ?? "—"}`
-    : (ls.status ? `scan ${ls.status}` : "—");
+    ? `данные устарели на ${fmtDur(eff.age)} · статус сканирования: ${uiLabel(st.health)}`
+    : (ls.status ? `сканирование: ${uiLabel(ls.status)}` : "—");
   $("st-lastscan").textContent = ls.executedAt
     ? `${fmtClock(ls.executedAt)} (${fmtAgo(ls.executedAt)})` : "—";
-  $("st-jitter").textContent = ls.jitterSeconds != null ? `scheduled ${fmtClock(ls.scheduledAt)} · jitter ${ls.jitterSeconds}s` : "—";
+  $("st-jitter").textContent = ls.jitterSeconds != null ? `по расписанию ${fmtClock(ls.scheduledAt)} · отклонение ${ls.jitterSeconds} с` : "—";
   $("st-nextscan").textContent = st.nextExpectedScanAt ? fmtClock(st.nextExpectedScanAt) : "—";
-  $("st-duration").textContent = ls.durationMs != null ? (ls.durationMs / 1000).toFixed(1) + "s" : "—";
-  $("st-symbols").textContent = `${ls.symbolsValid ?? 0}/${ls.symbolsScanned ?? 0} valid · ${ls.dataFailures ?? 0} failed`;
-  $("st-universe").textContent = `${ls.universeSize ?? st.universeSize ?? "—"} pairs`;
-  $("st-universe-src").textContent = ls.universeSource ? `via ${ls.universeSource}` : "—";
+  $("st-duration").textContent = ls.durationMs != null ? (ls.durationMs / 1000).toFixed(1) + " с" : "—";
+  $("st-symbols").textContent = `${ls.symbolsValid ?? 0}/${ls.symbolsScanned ?? 0} обработано · ошибок: ${ls.dataFailures ?? 0}`;
+  $("st-universe").textContent = `${ls.universeSize ?? st.universeSize ?? "—"} пар`;
+  $("st-universe-src").textContent = ls.universeSource ? `источник: ${ls.universeSource}` : "—";
   const api = ls.apiHealth ?? "—";
-  $("st-api").textContent = api;
-  $("st-api-reqs").textContent = ls.apiStats ? `${ls.apiStats.requests ?? 0} req · ${ls.apiStats.errors ?? 0} err · ${ls.apiStats.retries ?? 0} retry` : "—";
+  $("st-api").textContent = uiLabel(api);
+  $("st-api-reqs").textContent = ls.apiStats ? `${ls.apiStats.requests ?? 0} запросов · ошибок: ${ls.apiStats.errors ?? 0} · повторов: ${ls.apiStats.retries ?? 0}` : "—";
   const fresh = ls.dataFreshness ?? {};
-  $("st-fresh").textContent = fresh.label ?? "—";
-  $("st-fresh-age").textContent = fresh.ageSeconds != null ? `candle age ${fmtDur(fresh.ageSeconds * 1000)}` : "—";
+  $("st-fresh").textContent = uiLabel(fresh.label);
+  $("st-fresh-age").textContent = fresh.ageSeconds != null ? `возраст свечи: ${fmtDur(fresh.ageSeconds * 1000)}` : "—";
   const active = state.signals.filter(s => s.status === "WAITING_TRIGGER" || s.status === "TRIGGERED");
   $("st-active").textContent = active.length;
-  $("st-active-sub").textContent = `${active.filter(s => s.status === "TRIGGERED").length} triggered · ${active.filter(s => s.status === "WAITING_TRIGGER").length} waiting`;
+  $("st-active-sub").textContent = `${active.filter(s => s.status === "TRIGGERED").length} активных · ${active.filter(s => s.status === "WAITING_TRIGGER").length} ожидают`;
 }
 
 function renderOverview() {
@@ -251,11 +268,11 @@ function renderOverview() {
     seg.className = "seg";
     seg.style.background = colors[k] || "var(--muted)";
     seg.style.width = `${(v / total) * 100}%`;
-    seg.title = `${k}: ${v}`;
+    seg.title = `${uiLabel(k)}: ${v}`;
     if (v / total > 0.08) seg.textContent = v;
     bar.appendChild(seg);
     const li = document.createElement("span");
-    li.innerHTML = `<span class="dot" style="background:${colors[k]}"></span>${k.replace("_", " ")} · ${v} (${Math.round(100 * v / total)}%)`;
+    li.innerHTML = `<span class="dot" style="background:${colors[k]}"></span>${uiLabel(k)} · ${v} (${Math.round(100 * v / total)}%)`;
     legend.appendChild(li);
   }
   const top = snap.topVolume || [];
@@ -269,7 +286,7 @@ function renderScreener() {
   const tbody = document.querySelector("#screener-table tbody");
   const rows = state.screener?.rows || [];
   $("screener-meta").textContent = rows.length
-    ? `${rows.length} pairs · snapshot ${fmtTime(state.screener.generatedAt)} · source ${state.screener.universeSource || "—"}`
+    ? `${rows.length} пар · снимок ${fmtTime(state.screener.generatedAt)} · источник: ${state.screener.universeSource || "—"}`
     : "";
   $("screener-empty").classList.toggle("hidden", rows.length > 0);
   let list = rows;
@@ -290,10 +307,10 @@ function renderScreener() {
       <td class="muted">${r.rank || ""}</td>
       <td><b>${r.symbol}</b></td>
       <td>${fmtPrice(r.price)}</td>
-      <td class="${biasCls(r.bias1d)}">${(r.bias1d || "—").replace("strong_", "s.").replace("_", " ")}</td>
-      <td class="${biasCls(r.bias4h)}">${(r.bias4h || "—").replace("strong_", "s.").replace("_", " ")}</td>
-      <td class="${biasCls(r.bias1h)}">${(r.bias1h || "—").replace("strong_", "s.").replace("_", " ")}</td>
-      <td>${r.regime || "—"}</td>
+      <td class="${biasCls(r.bias1d)}">${uiLabel(r.bias1d)}</td>
+      <td class="${biasCls(r.bias4h)}">${uiLabel(r.bias4h)}</td>
+      <td class="${biasCls(r.bias1h)}">${uiLabel(r.bias1h)}</td>
+      <td>${uiLabel(r.regime)}</td>
       <td>${r.rsi == null ? "—" : r.rsi.toFixed(0)}</td>
       <td>${r.adx == null ? "—" : r.adx.toFixed(0)}</td>
       <td>${r.atrPercent == null ? "—" : r.atrPercent.toFixed(2)}</td>
@@ -307,21 +324,21 @@ function signalCard(s) {
   const long = s.direction === "LONG";
   const live = state.livePrices[s.symbol];
   const price = state.liveOk && live != null ? live : s.currentPrice;
-  const priceLbl = state.liveOk && live != null ? "LIVE MARKET PRICE" : "PRICE (SCAN)";
+  const priceLbl = state.liveOk && live != null ? "АКТУАЛЬНАЯ ЦЕНА" : "ЦЕНА НА МОМЕНТ СКАНИРОВАНИЯ";
   const trigger = s.triggerPrice;
   const gapPct = trigger ? ((price - trigger) / trigger * 100) : null;
   const gapTxt = gapPct == null ? "" :
     (s.status === "WAITING_TRIGGER"
-      ? (long ? `needs +${Math.max(0, ((trigger - price) / price) * 100).toFixed(2)}% to trigger`
-              : `needs −${Math.max(0, ((price - trigger) / price) * 100).toFixed(2)}% to trigger`)
-      : `filled @ ${fmtPrice(s.entryPrice)}`);
+      ? (long ? `до срабатывания +${Math.max(0, ((trigger - price) / price) * 100).toFixed(2)}%`
+              : `до срабатывания −${Math.max(0, ((price - trigger) / price) * 100).toFixed(2)}%`)
+      : `исполнено по ${fmtPrice(s.entryPrice)}`);
   const zone = Array.isArray(s.entryZone) ? s.entryZone : [null, null];
   const f = s.fvg, ob = s.orderBlock;
   const card = document.createElement("div");
   card.className = `sig-card ${long ? "long" : "short"}`;
   card.innerHTML = `
     <div class="sig-head">
-      <span class="sig-symbol">${s.symbol} <span class="sig-dir">${s.direction}</span></span>
+      <span class="sig-symbol">${s.symbol} <span class="sig-dir">${s.direction === "LONG" ? "ЛОНГ" : "ШОРТ"}</span></span>
       <span class="sig-quality q-${s.quality}">${s.quality} · ${Number(s.score).toFixed(1)}/100</span>
     </div>
     <div class="sig-price-row">
@@ -330,37 +347,37 @@ function signalCard(s) {
         <div class="val">${fmtPrice(price)}</div>
       </div>
       <div class="price-box">
-        <span class="lbl">TRIGGER</span>
+        <span class="lbl">ТРИГГЕР</span>
         <div class="val">${fmtPrice(trigger)}</div>
         <div class="trigger-gap">${gapTxt}</div>
       </div>
     </div>
     <div class="sig-levels">
-      <div class="lvl"><span class="lbl">Entry zone</span><div class="val">${fmtPrice(zone[0])}–${fmtPrice(zone[1])}</div></div>
-      <div class="lvl tp"><span class="lbl">Take profit</span><div class="val">${fmtPrice(s.takeProfit)}</div></div>
-      <div class="lvl sl"><span class="lbl">Stop loss</span><div class="val">${fmtPrice(s.stopLoss)}</div></div>
-      <div class="lvl rr"><span class="lbl">Risk / reward</span><div class="val">1 : ${Number(s.riskReward).toFixed(2)}</div></div>
-      <div class="lvl"><span class="lbl">4H bias</span><div class="val">${(s.htf4hBias || "—").replace("_", " ")}</div></div>
-      <div class="lvl"><span class="lbl">1H bias</span><div class="val">${(s.htf1hBias || "—").replace("_", " ")}</div></div>
+      <div class="lvl"><span class="lbl">Зона входа</span><div class="val">${fmtPrice(zone[0])}–${fmtPrice(zone[1])}</div></div>
+      <div class="lvl tp"><span class="lbl">Тейк-профит</span><div class="val">${fmtPrice(s.takeProfit)}</div></div>
+      <div class="lvl sl"><span class="lbl">Стоп-лосс</span><div class="val">${fmtPrice(s.stopLoss)}</div></div>
+      <div class="lvl rr"><span class="lbl">Риск / прибыль</span><div class="val">1 : ${Number(s.riskReward).toFixed(2)}</div></div>
+      <div class="lvl"><span class="lbl">Тренд 4H</span><div class="val">${uiLabel(s.htf4hBias)}</div></div>
+      <div class="lvl"><span class="lbl">Тренд 1H</span><div class="val">${uiLabel(s.htf1hBias)}</div></div>
     </div>
     <div class="sig-meta">
-      <span class="tag on">sweep ${s.liquiditySweep ? "@" + fmtPrice(s.liquiditySweep.level) : "—"}</span>
+      <span class="tag on">снятие ликвидности ${s.liquiditySweep ? "@" + fmtPrice(s.liquiditySweep.level) : "—"}</span>
       <span class="tag ${s.structure?.event?.startsWith("CHoCH") ? "on" : ""}">${s.structure?.event ?? "—"}</span>
-      <span class="tag ${s.displacement ? "on" : "off"}">displacement ${s.displacement ? "✓" : "✗"}</span>
+      <span class="tag ${s.displacement ? "on" : "off"}">импульс ${s.displacement ? "✓" : "✗"}</span>
       <span class="tag ${f ? "on" : "off"}">FVG ${f ? "@" + fmtPrice(f.bottom) + "–" + fmtPrice(f.top) : "✗"}</span>
-      <span class="tag ${ob ? "on" : "off"}">OB ${ob ? "@" + fmtPrice(ob.bottom) + "–" + fmtPrice(ob.top) : "✗"}</span>
-      <span class="tag">vol ${Number(s.relativeVolume).toFixed(2)}×</span>
+      <span class="tag ${ob ? "on" : "off"}">Блок ордеров ${ob ? "@" + fmtPrice(ob.bottom) + "–" + fmtPrice(ob.top) : "✗"}</span>
+      <span class="tag">объём ${Number(s.relativeVolume).toFixed(2)}×</span>
       <span class="tag">RSI ${Number(s.rsi).toFixed(0)}</span>
       <span class="tag">ADX ${Number(s.adx).toFixed(0)}</span>
-      <span class="tag">${s.marketRegime ?? ""}</span>
-      <span class="tag">1D ${(s.htf1dBias || "unknown").replace("strong_", "s.").replace("_", " ")}</span>
-      ${s.session ? `<span class="tag ${s.session !== "OFF" ? "on" : "off"}">${s.session} KZ</span>` : ""}
-      ${s.fundingRatePct != null ? `<span class="tag ${s.fundingExtreme ? "hot" : ""}">funding ${s.fundingRatePct.toFixed(4)}%/8h${s.fundingExtreme ? " ⚠" : ""}</span>` : ""}
-      ${s.rangeLabel ? `<span class="tag ${s.rangeLabel === "DISCOUNT" || s.rangeLabel === "PREMIUM" ? "on" : ""}">${s.rangeLabel} ${(s.rangePosition * 100).toFixed(0)}%</span>` : ""}
+      <span class="tag">${uiLabel(s.marketRegime)}</span>
+      <span class="tag">Тренд 1D: ${uiLabel(s.htf1dBias || "unknown")}</span>
+      ${s.session ? `<span class="tag ${s.session !== "OFF" ? "on" : "off"}">${uiLabel(s.session)} · KZ</span>` : ""}
+      ${s.fundingRatePct != null ? `<span class="tag ${s.fundingExtreme ? "hot" : ""}">ставка финансирования ${s.fundingRatePct.toFixed(4)}%/8ч${s.fundingExtreme ? " ⚠" : ""}</span>` : ""}
+      ${s.rangeLabel ? `<span class="tag ${s.rangeLabel === "DISCOUNT" || s.rangeLabel === "PREMIUM" ? "on" : ""}">${uiLabel(s.rangeLabel)} ${(s.rangePosition * 100).toFixed(0)}%</span>` : ""}
     </div>
     <div class="sig-status">
       <span class="status-badge st-${s.status}">${s.status.replace("_", " ")}</span>
-      <span class="sig-time">generated ${fmtTime(s.generatedAt)} · ${s.timeframe}</span>
+      <span class="sig-time">создан ${fmtTime(s.generatedAt)} · ${s.timeframe}</span>
     </div>`;
   return card;
 }
@@ -387,13 +404,13 @@ function renderRecent() {
     <tr>
       <td>${fmtTime(s.generatedAt)}</td>
       <td><b>${s.symbol}</b></td>
-      <td class="${s.direction === "LONG" ? "dir-l" : "dir-s"}">${s.direction}</td>
+      <td class="${s.direction === "LONG" ? "dir-l" : "dir-s"}">${s.direction === "LONG" ? "ЛОНГ" : "ШОРТ"}</td>
       <td class="sig-quality q-${s.quality}">${s.quality} ${Number(s.score).toFixed(0)}</td>
       <td>${fmtPrice(s.triggerPrice)}</td>
       <td>${fmtPrice(s.takeProfit)}</td>
       <td>${fmtPrice(s.stopLoss)}</td>
       <td>1:${Number(s.riskReward).toFixed(2)}</td>
-      <td><span class="status-badge st-${s.status}">${s.status.replace("_", " ")}</span></td>
+      <td><span class="status-badge st-${s.status}">${uiLabel(s.status)}</span></td>
     </tr>`).join("");
 }
 
@@ -436,19 +453,19 @@ function perfFor(rangeDays) {
 function renderPerformance() {
   const p = perfFor(state.perfRange);
   $("pf-total").textContent = p.total;
-  $("pf-waiting").textContent = `${p.waiting} waiting · ${p.triggeredOpen} open`;
+  $("pf-waiting").textContent = `${p.waiting} ожидают · ${p.triggeredOpen} активны`;
   $("pf-resolved").textContent = p.resolved;
-  $("pf-split").textContent = `${p.wins}W / ${p.losses}L · ${p.expired} exp · ${p.ambiguous} amb · ${p.cancelled} canc`;
+  $("pf-split").textContent = `${p.wins} прибыль · ${p.losses} убыток · ${p.expired} истекло · ${p.ambiguous} неоднозначно · ${p.cancelled} отменено`;
   $("pf-winrate").textContent = p.winRate == null ? "—" + "" : p.winRate.toFixed(1) + "%";
-  $("pf-winrate-n").textContent = `based on ${p.wins} wins / ${p.resolved} resolved trades`;
+  $("pf-winrate-n").textContent = `по ${p.wins} прибыльным из ${p.resolved} закрытых сделок`;
   $("pf-pf").textContent = p.pf == null ? "—" : p.pf.toFixed(2);
   $("pf-rr").textContent = p.avgRr == null ? "—" : "1:" + p.avgRr.toFixed(2);
-  $("pf-score").textContent = p.avgScore == null ? "—" : `avg score ${p.avgScore.toFixed(1)}`;
+  $("pf-score").textContent = p.avgScore == null ? "—" : `средний балл ${p.avgScore.toFixed(1)}`;
 
   const st = state.performance;
   $("pf-streaks").textContent = st ? `${st.maxWinningStreak ?? 0} / ${st.maxLosingStreak ?? 0}` : "—";
   $("pf-times").textContent = st && st.avgTimeToTpMs != null
-    ? `avg→TP ${fmtDur(st.avgTimeToTpMs)} · avg→SL ${fmtDur(st.avgTimeToSlMs ?? null)}` : "—";
+    ? `среднее до тейк-профита ${fmtDur(st.avgTimeToTpMs)} · до стоп-лосса ${fmtDur(st.avgTimeToSlMs ?? null)}` : "—";
 
   const eng = state.performance || {};
   $("pf-expectancy").textContent = eng.expectancyR == null ? "—" : (eng.expectancyR > 0 ? "+" : "") + eng.expectancyR.toFixed(3) + "R";
@@ -456,17 +473,17 @@ function renderPerformance() {
   $("pf-sharpe").textContent = eng.sharpeR == null ? "—" : eng.sharpeR.toFixed(2);
   const slip = eng.slippage || {};
   $("pf-slip").textContent = slip.avgPct == null ? "—" : slip.avgPct.toFixed(3) + "%";
-  $("pf-slip-n").textContent = `trigger vs fill · ${slip.fills || 0} fills · max ${slip.maxPct == null ? "—" : slip.maxPct.toFixed(3) + "%"}`;
+  $("pf-slip-n").textContent = `триггер / исполнение · сделок: ${slip.fills || 0} · макс. ${slip.maxPct == null ? "—" : slip.maxPct.toFixed(3) + "%"}`;
   const mc = eng.monteCarlo;
   $("pf-mc").textContent = mc ? `${mc.terminalRp50 > 0 ? "+" : ""}${mc.terminalRp50}R` : "—";
-  $("pf-mc-sub").textContent = mc ? `bootstrap ${mc.paths}×${mc.tradesPerPath} trades (p5 ${mc.terminalRp5}R · p95 ${mc.terminalRp95}R)` : "needs ≥ 5 resolved trades";
+  $("pf-mc-sub").textContent = mc ? `моделирование ${mc.paths}×${mc.tradesPerPath} сделок (p5 ${mc.terminalRp5}R · p95 ${mc.terminalRp95}R)` : "нужно ≥ 5 закрытых сделок";
   $("pf-mcdd").textContent = mc ? "-" + mc.maxDDp95 + "R" : "—";
 
   const cal = eng.scoreCalibration || {};
   const ctbody = document.querySelector("#calibration-table tbody");
   ctbody.innerHTML = ["A+", "A", "B+"].map(q => {
     const c = cal[q];
-    if (!c) return `<tr><td class="sig-quality q-${q}">${q}</td><td colspan="6" class="muted">no data yet</td></tr>`;
+    if (!c) return `<tr><td class="sig-quality q-${q}">${q}</td><td colspan="6" class="muted">пока нет данных</td></tr>`;
     const ci = c.wilson95 || {};
     return `<tr>
       <td class="sig-quality q-${q}">${q}</td>
@@ -496,8 +513,8 @@ function drawEquityChart(sigs) {
   const resolved = sigs.filter(s => s.status === "WIN" || s.status === "LOSS")
     .sort((a, b) => (a.closedAt ?? 0) - (b.closedAt ?? 0));
   if (resolved.length < 2) {
-    box.innerHTML = `<div class="empty">Needs ≥ 2 resolved trades to plot
-      (currently ${resolved.length}). History accumulates as signals resolve.</div>`;
+    box.innerHTML = `<div class="empty">Для графика нужно ≥ 2 закрытых сделок
+      (сейчас ${resolved.length}). История будет пополняться по мере закрытия сигналов.</div>`;
     return;
   }
   const W = 560, H = 190, PAD = 28;
@@ -519,7 +536,7 @@ function drawEquityChart(sigs) {
   svg.appendChild(last);
   const label = svgEl("text", { x: W - PAD, y: Math.max(12, y(pts[pts.length - 1]) - 8),
     "text-anchor": "end", class: "bar-label" });
-  label.textContent = `${pts[pts.length - 1] >= 0 ? "+" : ""}${pts[pts.length - 1].toFixed(1)}R over ${pts.length} trades`;
+  label.textContent = `${pts[pts.length - 1] >= 0 ? "+" : ""}${pts[pts.length - 1].toFixed(1)}R за ${pts.length} сделок`;
   svg.appendChild(label);
   box.appendChild(svg);
 }
@@ -537,7 +554,7 @@ function drawQualityChart(p) {
     svg.appendChild(svgEl("rect", { x: pad, y: y0, width: Math.max(wl, 0), height: 20, rx: 3, fill: "var(--green)" }));
     svg.appendChild(svgEl("rect", { x: pad + wl, y: y0, width: Math.max(ll, 0), height: 20, rx: 3, fill: "var(--red)" }));
     svg.appendChild(svgEl("text", { x: pad + barW + 8, y: y0 + 14, class: "bar-label" })).textContent =
-      `${r.w}W/${r.l}L${r.wr != null ? ` · ${r.wr.toFixed(0)}%` : ""} (n=${r.n})`;
+      `П:${r.w} / У:${r.l}${r.wr != null ? ` · ${r.wr.toFixed(0)}%` : ""} (n=${r.n})`;
   });
   box.appendChild(svg);
 }
@@ -549,11 +566,11 @@ function drawDirectionChart(p) {
   [["LONG", p.long, "var(--green)"], ["SHORT", p.short, "var(--red)"]].forEach(([name, d], i) => {
     const y0 = 24 + i * rowH;
     const n = d.w + d.l || 1;
-    svg.appendChild(svgEl("text", { x: pad - 8, y: y0 + 14, "text-anchor": "end", class: "axis-label" })).textContent = name;
+    svg.appendChild(svgEl("text", { x: pad - 8, y: y0 + 14, "text-anchor": "end", class: "axis-label" })).textContent = name === "LONG" ? "ЛОНГ" : "ШОРТ";
     svg.appendChild(svgEl("rect", { x: pad, y: y0, width: barW, height: 20, rx: 3, fill: "var(--card-2)", stroke: "var(--line)" }));
     svg.appendChild(svgEl("rect", { x: pad, y: y0, width: Math.max((d.w / n) * barW, 0), height: 20, rx: 3, fill: d3color(name) }));
     svg.appendChild(svgEl("text", { x: pad + barW + 8, y: y0 + 14, class: "bar-label" })).textContent =
-      `${d.w}W/${d.l}L · ${d.wr == null ? "—" : d.wr.toFixed(0) + "%"} (n=${d.n})`;
+      `П:${d.w} / У:${d.l} · ${d.wr == null ? "—" : d.wr.toFixed(0) + "%"} (n=${d.n})`;
   });
   function d3color(name) { return name === "LONG" ? "var(--green)" : "var(--red)"; }
   box.appendChild(svg);
@@ -569,7 +586,7 @@ function drawOutcomeChart(p) {
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
   parts.forEach(([name, v, color], i) => {
     const y0 = 12 + i * rowH;
-    svg.appendChild(svgEl("text", { x: pad - 8, y: y0 + 13, "text-anchor": "end", class: "axis-label" })).textContent = name;
+    svg.appendChild(svgEl("text", { x: pad - 8, y: y0 + 13, "text-anchor": "end", class: "axis-label" })).textContent = uiLabel(name);
     svg.appendChild(svgEl("rect", { x: pad, y: y0, width: Math.max((v / total) * barW, 1), height: 17, rx: 3, fill: color, opacity: .85 }));
     svg.appendChild(svgEl("text", { x: pad + (v / total) * barW + 6, y: y0 + 13, class: "bar-label" })).textContent = v;
   });
@@ -587,14 +604,14 @@ function renderHistory() {
   rows.sort((a, b) => b.generatedAt - a.generatedAt);
   const tbody = document.querySelector("#history-table tbody");
   $("history-empty").classList.toggle("hidden", rows.length > 0);
-  $("history-count").textContent = `${rows.length} signal(s) shown of ${state.signals.length} total`;
+  $("history-count").textContent = `Показано сигналов: ${rows.length} из ${state.signals.length}`;
   tbody.innerHTML = rows.slice(0, 300).map(s => {
     const dur = s.closedAt && s.triggeredAt ? s.closedAt - s.triggeredAt :
       (s.closedAt ? s.closedAt - s.generatedAt : null);
     return `<tr>
       <td>${fmtTime(s.generatedAt)}</td>
       <td><b>${s.symbol}</b></td>
-      <td class="${s.direction === "LONG" ? "dir-l" : "dir-s"}">${s.direction}</td>
+      <td class="${s.direction === "LONG" ? "dir-l" : "dir-s"}">${s.direction === "LONG" ? "ЛОНГ" : "ШОРТ"}</td>
       <td>${Number(s.score).toFixed(1)}</td>
       <td class="sig-quality q-${s.quality}">${s.quality}</td>
       <td>${fmtPrice(s.triggerPrice)}</td>
@@ -602,7 +619,7 @@ function renderHistory() {
       <td>${fmtPrice(s.takeProfit)}</td>
       <td>${fmtPrice(s.stopLoss)}</td>
       <td>1:${Number(s.riskReward).toFixed(2)}</td>
-      <td><span class="status-badge st-${s.status}">${s.status.replace("_", " ")}</span></td>
+      <td><span class="status-badge st-${s.status}">${uiLabel(s.status)}</span></td>
       <td>${s.rMultiple != null ? (s.rMultiple > 0 ? "+" : "") + Number(s.rMultiple).toFixed(2) + "R" : "—"}</td>
       <td>${fmtDur(dur)}</td>
     </tr>`;
@@ -615,9 +632,56 @@ function renderLogs() {
   $("log-box").innerHTML = tail.length
     ? tail.map(l => {
         const cls = l.level === "error" ? "lv-error" : l.level === "warn" ? "lv-warn" : "lv-info";
-        return `<span class="${cls}">[${fmtTime(l.ts)}] [${String(l.level).toUpperCase().padEnd(5)}] ${escapeHtml(l.msg)}</span>`;
+        const level = l.level === "error" ? "ОШИБ" : l.level === "warn" ? "ПРЕД" : "ИНФО";
+        return `<span class="${cls}">[${fmtTime(l.ts)}] [${level}] ${escapeHtml(translateLogMessage(l.msg))}</span>`;
       }).join("\n")
     : "—";
+}
+
+function translateLogMessage(message) {
+  const phrases = [
+    ["no qualifying setups this scan -- zero signals generated", "На этом сканировании подходящих конфигураций нет — сигналы не созданы"],
+    ["no valid symbol data -- marking scan FAILED, retaining previous data", "Нет корректных данных по инструментам — сканирование завершилось ошибкой, сохранены предыдущие данные"],
+    ["scan FAILED -- retaining previous dashboard data", "Ошибка сканирования — сохранены предыдущие данные панели"],
+    ["immutability violation reverted:", "Нарушение неизменности отменено:"],
+    ["payload validation:", "Проверка данных:"],
+    ["universe build failed:", "Не удалось сформировать набор инструментов:"],
+    ["derivatives unavailable (funding):", "Данные ставок финансирования недоступны:"],
+    ["derivatives: funding rates for", "Данные ставок финансирования для"],
+    ["klines failed for", "Не удалось загрузить свечи для"],
+    ["klines collected for", "Свечи загружены для"],
+    ["rebuild skipped:", "сборка пропущена:"],
+    ["invalid new signal", "Некорректный новый сигнал"],
+    ["dry run -- no files written", "Пробный запуск — файлы не записаны"],
+    ["SCAN COMPLETE", "СКАНИРОВАНИЕ ЗАВЕРШЕНО"],
+    ["scan start", "Запуск сканирования"],
+    ["scheduled=", "по расписанию="],
+    [" actual=", " фактически="],
+    ["(jitter ", "(отклонение "],
+    ["universe:", "Набор инструментов:"],
+    ["symbols selected from", "инструментов выбрано из"],
+    ["USDT perp candidates", "кандидатов бессрочных контрактов USDT"],
+    ["symbols scanned", "инструментов просканировано"],
+    ["valid,", "корректно,"],
+    ["data failures,", "ошибок данных,"],
+    ["signals generated", "сигналов создано"],
+    ["rejected ", "Отклонено "],
+    ["HTF conflict", "конфликт старших таймфреймов"],
+    ["HTF not aligned", "старшие таймфреймы не согласованы"],
+    ["4H regime", "режим 4H"],
+    ["RANGING", "БОКОВОЕ ДВИЖЕНИЕ"],
+    ["relVol", "относительный объём"],
+    ["volatility out of band", "волатильность вне допустимого диапазона"],
+    ["outside", "вне диапазона"],
+    ["< min", "< минимум"],
+    ["and not emerging", "и тренд не формируется"],
+    ["no CHoCH/BOS after sweep", "после снятия ликвидности нет CHoCH/BOS"],
+    ["no displacement after structure event", "после изменения структуры нет импульса"],
+    ["no liquidity sweep in window", "нет снятия ликвидности в заданном интервале"],
+    ["late entry", "поздний вход"],
+  ];
+  return phrases.reduce((text, [from, to]) => text.replaceAll(from, to), String(message))
+    .replace(/\b(strong_bullish|strong_bearish|bullish|bearish|neutral)\b/g, uiLabel);
 }
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g,
   c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -691,29 +755,29 @@ $("csv-export").addEventListener("click", () => {
 /* Rejection funnel: turns "0 signals" from an unexplained silence into an
  * auditable chain. Reads the stable stage codes the engine now emits. */
 const FUNNEL_LABELS = {
-  data_incomplete: "Data incomplete",
-  htf_conflict: "4H + 1H directly oppose",
-  htf_not_aligned: "Higher timeframes not aligned",
-  bias1d_conflict: "1D bias conflicts",
-  regime_ranging: "4H regime is RANGING",
-  volatility_out_of_band: "ATR% outside band",
-  momentum_adx_low: "ADX too low (no emerging trend)",
-  momentum_rsi_out_of_band: "RSI outside band",
-  volume_thin: "Relative volume below minimum",
-  no_liquidity_sweep: "No liquidity sweep in window",
-  no_structure_event: "No CHoCH/BOS after the sweep",
-  no_displacement: "No displacement after structure",
-  no_fvg_or_order_block: "No FVG and no order block",
-  late_entry: "Late entry (price already ran)",
-  risk_model_rejected: "Risk model rejected (SL/TP/RR/cost)",
-  entry_blocked_by_structure: "Entry too close to opposing structure",
-  funding_extreme: "Funding extreme (crowd positioned)",
-  score_below_threshold: "Confluence score below threshold",
-  rr_below_min: "Risk/reward below minimum",
-  duplicate_active: "Duplicate of an active signal",
-  symbol_cooldown: "Symbol in cooldown",
-  duplicate_setup_hash: "Identical setup already seen",
-  max_active_signals: "Active-signal cap reached",
+  data_incomplete: "Неполные данные",
+  htf_conflict: "Тренды 4H и 1H направлены противоположно",
+  htf_not_aligned: "Старшие таймфреймы не согласованы",
+  bias1d_conflict: "Тренд 1D противоречит направлению",
+  regime_ranging: "Боковое движение на 4H",
+  volatility_out_of_band: "ATR% вне допустимого диапазона",
+  momentum_adx_low: "Слишком низкий ADX (тренд не формируется)",
+  momentum_rsi_out_of_band: "RSI вне допустимого диапазона",
+  volume_thin: "Относительный объём ниже минимума",
+  no_liquidity_sweep: "Нет снятия ликвидности в заданном интервале",
+  no_structure_event: "После снятия ликвидности нет CHoCH/BOS",
+  no_displacement: "После изменения структуры нет импульса",
+  no_fvg_or_order_block: "Нет FVG и блока ордеров",
+  late_entry: "Поздний вход (цена уже прошла уровень)",
+  risk_model_rejected: "Отклонено моделью риска (SL/TP/RR/издержки)",
+  entry_blocked_by_structure: "Вход слишком близко к противоположной структуре",
+  funding_extreme: "Экстремальная ставка финансирования (перекос позиций)",
+  score_below_threshold: "Оценка конъюнкции ниже порога",
+  rr_below_min: "Соотношение риска и прибыли ниже минимума",
+  duplicate_active: "Дубликат активного сигнала",
+  symbol_cooldown: "Для символа действует период ожидания",
+  duplicate_setup_hash: "Такая же конфигурация уже встречалась",
+  max_active_signals: "Достигнут лимит активных сигналов",
 };
 
 function renderFunnel() {
@@ -734,8 +798,8 @@ function renderFunnel() {
   const evaluated = (ls.symbolsValid ?? 0) * 2;
   const total = funnel.reduce((a, r) => a + (r.rejected || 0), 0);
   $("funnel-intro").textContent =
-    `${evaluated || total} direction-evaluations across ${ls.symbolsValid ?? 0} symbols · ` +
-    `${total} rejected · ${ls.signalsGenerated ?? 0} published`;
+    `${evaluated || total} проверок направлений по ${ls.symbolsValid ?? 0} символам · ` +
+    `отклонено: ${total} · опубликовано: ${ls.signalsGenerated ?? 0}`;
 
   let remaining = evaluated || total;
   for (const row of funnel) {

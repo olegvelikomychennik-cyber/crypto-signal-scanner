@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Crypto 15M Signal Scanner — SMC Confluence Dashboard</title>
-<meta name="description" content="Rule-based multi-timeframe crypto signal scanner. Analytical signals only — not financial advice.">
+<title>Сканер криптосигналов 15M — панель SMC Confluence</title>
+<meta name="description" content="Криптосканер сигналов по нескольким таймфреймам. Только аналитические сигналы, не финансовая рекомендация.">
 <style>
 /* Crypto 15M Signal Scanner — dark professional theme (no external assets) */
 :root {
@@ -263,15 +263,15 @@ body.data-stale #health-notice {
     <div class="brand">
       <span class="brand-icon">📡</span>
       <div>
-        <h1>Crypto 15M Signal Scanner</h1>
-        <p class="brand-sub">SMC / Confluence · Top-100 USDT Perpetuals · 4H → 1H → 15M</p>
+        <h1>Сканер криптосигналов 15M</h1>
+        <p class="brand-sub">SMC / конъюнкция · Топ-100 бессрочных контрактов USDT · 4H → 1H → 15M</p>
       </div>
     </div>
     <div class="top-status" id="top-status">
       <span class="chip chip-idle" id="chip-health">…</span>
-      <span class="chip" id="chip-lastscan">last scan —</span>
-      <span class="chip" id="chip-nextscan">next —</span>
-      <span class="chip" id="chip-price-mode">price feed —</span>
+      <span class="chip" id="chip-lastscan">последнее сканирование —</span>
+      <span class="chip" id="chip-nextscan">следующее —</span>
+      <span class="chip" id="chip-price-mode">цена —</span>
     </div>
   </div>
 </header>
@@ -279,48 +279,48 @@ body.data-stale #health-notice {
 <main class="container">
 
   <div class="notice hidden" id="preview-notice">
-    Data files can't be fetched in this context (opened as an offline file or a sandboxed
-    preview). Showing the embedded snapshot instead — live prices still refresh in-browser
-    when reachable. Host over HTTP (Cloudflare Pages / GitHub Pages / a local server) for
-    fully auto-refreshing data.
+    Не удалось загрузить файлы данных (страница открыта как автономный файл или в изолированном
+    режиме предварительного просмотра). Показан встроенный снимок; актуальные цены обновляются
+    в браузере при наличии соединения. Для автоматического обновления данных откройте страницу
+    по HTTP (Cloudflare Pages / GitHub Pages / локальный сервер).
   </div>
   <div class="notice warn hidden" id="health-notice"></div>
   <div class="notice disclaimer">
-    <strong>Analysis tool, not advice.</strong> This system generates rule-based analytical
-    signals from public market data. It does <strong>not</strong> execute trades and does
-    <strong>not</strong> guarantee profitability. The confluence score is a quality ranking,
-    <strong>not</strong> a probability.
+    <strong>Аналитический инструмент, не инвестиционная рекомендация.</strong> Система формирует
+    сигналы по заданным правилам на основе общедоступных рыночных данных. Она <strong>не</strong>
+    совершает сделки и <strong>не</strong> гарантирует прибыльность. Оценка конъюнкции ранжирует
+    качество сигнала, но <strong>не</strong> является вероятностью.
   </div>
 
   <!-- ============ SYSTEM STATUS ============ -->
   <section id="system-status" class="section">
     <div class="section-head">
-      <h2>1 · System Status</h2>
-      <span class="muted" id="data-updated">Last data update: —</span>
+      <h2>1 · Состояние системы</h2>
+      <span class="muted" id="data-updated">Обновление данных: —</span>
     </div>
     <div class="grid grid-status">
-      <div class="card stat"><span class="stat-label">System</span><span class="stat-value" id="st-system">—</span><span class="stat-sub" id="st-health-sub">—</span></div>
-      <div class="card stat"><span class="stat-label">Last Scan</span><span class="stat-value" id="st-lastscan">—</span><span class="stat-sub" id="st-jitter">—</span></div>
-      <div class="card stat"><span class="stat-label">Next Expected</span><span class="stat-value" id="st-nextscan">—</span><span class="stat-sub">every 15 min</span></div>
-      <div class="card stat"><span class="stat-label">Scan Duration</span><span class="stat-value" id="st-duration">—</span><span class="stat-sub" id="st-symbols">—</span></div>
-      <div class="card stat"><span class="stat-label">Universe</span><span class="stat-value" id="st-universe">—</span><span class="stat-sub" id="st-universe-src">—</span></div>
+      <div class="card stat"><span class="stat-label">Система</span><span class="stat-value" id="st-system">—</span><span class="stat-sub" id="st-health-sub">—</span></div>
+      <div class="card stat"><span class="stat-label">Последнее сканирование</span><span class="stat-value" id="st-lastscan">—</span><span class="stat-sub" id="st-jitter">—</span></div>
+      <div class="card stat"><span class="stat-label">Следующее сканирование</span><span class="stat-value" id="st-nextscan">—</span><span class="stat-sub">каждые 15 мин.</span></div>
+      <div class="card stat"><span class="stat-label">Длительность сканирования</span><span class="stat-value" id="st-duration">—</span><span class="stat-sub" id="st-symbols">—</span></div>
+      <div class="card stat"><span class="stat-label">Набор инструментов</span><span class="stat-value" id="st-universe">—</span><span class="stat-sub" id="st-universe-src">—</span></div>
       <div class="card stat"><span class="stat-label">API</span><span class="stat-value" id="st-api">—</span><span class="stat-sub" id="st-api-reqs">—</span></div>
-      <div class="card stat"><span class="stat-label">Data Freshness</span><span class="stat-value" id="st-fresh">—</span><span class="stat-sub" id="st-fresh-age">—</span></div>
-      <div class="card stat"><span class="stat-label">Active Signals</span><span class="stat-value" id="st-active">—</span><span class="stat-sub" id="st-active-sub">—</span></div>
+      <div class="card stat"><span class="stat-label">Актуальность данных</span><span class="stat-value" id="st-fresh">—</span><span class="stat-sub" id="st-fresh-age">—</span></div>
+      <div class="card stat"><span class="stat-label">Активные сигналы</span><span class="stat-value" id="st-active">—</span><span class="stat-sub" id="st-active-sub">—</span></div>
     </div>
   </section>
 
   <!-- ============ MARKET OVERVIEW ============ -->
   <section id="market-overview" class="section">
-    <div class="section-head"><h2>2 · Market Overview <span class="muted small">(4H regime breadth across the universe)</span></h2></div>
+    <div class="section-head"><h2>2 · Обзор рынка <span class="muted small">(распределение режимов 4H по набору инструментов)</span></h2></div>
     <div class="grid grid-overview">
       <div class="card overview-breadth">
-        <h3>4H Regime Breadth</h3>
+        <h3>Распределение режимов 4H</h3>
         <div class="breadth-bar" id="breadth-bar"></div>
         <div class="breadth-legend" id="breadth-legend"></div>
       </div>
       <div class="card overview-top">
-        <h3>Top Liquidity (24h quote volume)</h3>
+        <h3>Наибольшая ликвидность (объём котируемой валюты за 24 ч.)</h3>
         <ol class="top-list" id="top-volume"></ol>
       </div>
     </div>
@@ -329,8 +329,8 @@ body.data-stale #health-notice {
   <!-- ============ SCREENER ============ -->
   <section id="screener" class="section">
     <div class="section-head">
-      <h2>3 · Universe Screener <span class="muted small">(top-100 snapshot from the last scan)</span></h2>
-      <input type="search" id="screener-search" placeholder="Filter symbol…">
+      <h2>3 · Скринер инструментов <span class="muted small">(снимок топ-100 по последнему сканированию)</span></h2>
+      <input type="search" id="screener-search" placeholder="Фильтр по символу…">
     </div>
     <div class="card">
       <div class="screener-legend" id="screener-meta"></div>
@@ -338,21 +338,21 @@ body.data-stale #health-notice {
         <table class="table compact" id="screener-table">
           <thead><tr>
             <th data-k="rank" class="sortable">#</th>
-            <th data-k="symbol" class="sortable">Symbol</th>
-            <th data-k="price" class="sortable num">Price</th>
+            <th data-k="symbol" class="sortable">Символ</th>
+            <th data-k="price" class="sortable num">Цена</th>
             <th data-k="bias1d" class="sortable">1D</th>
             <th data-k="bias4h" class="sortable">4H</th>
             <th data-k="bias1h" class="sortable">1H</th>
-            <th data-k="regime" class="sortable">Regime</th>
+            <th data-k="regime" class="sortable">Режим</th>
             <th data-k="rsi" class="sortable num">RSI</th>
             <th data-k="adx" class="sortable num">ADX</th>
             <th data-k="atrPercent" class="sortable num">ATR%</th>
-            <th data-k="relVolume" class="sortable num">RelVol</th>
-            <th data-k="fundingRatePct" class="sortable num">Funding%/8h</th>
+            <th data-k="relVolume" class="sortable num">Отн. объём</th>
+            <th data-k="fundingRatePct" class="sortable num">Финансирование %/8 ч</th>
           </tr></thead>
           <tbody></tbody>
         </table>
-        <div class="empty small hidden" id="screener-empty">Screener appears after the first scan writes a universe snapshot.</div>
+        <div class="empty small hidden" id="screener-empty">Скринер станет доступен после первого сканирования и создания снимка инструментов.</div>
       </div>
     </div>
   </section>
@@ -360,137 +360,137 @@ body.data-stale #health-notice {
   <!-- ============ ACTIVE SIGNALS ============ -->
   <section id="active-signals" class="section">
     <div class="section-head">
-      <h2>4 · Active Signals</h2>
+      <h2>4 · Активные сигналы</h2>
       <div class="filter-pills" id="active-filter">
         <button class="pill active" data-q="A+">A+</button>
         <button class="pill active" data-q="A">A</button>
         <button class="pill active" data-q="B+">B+</button>
       </div>
     </div>
-    <div id="active-empty" class="card empty hidden">No active signals. The engine publishes only
-      high-confluence setups (score ≥ 80) — an empty board means no qualifying structure right now.
-      Zero forced signals is by design.</div>
+    <div id="active-empty" class="card empty hidden">Активных сигналов нет. Система публикует только
+      конфигурации с высокой конъюнкцией (оценка ≥ 80) — пустой список означает, что сейчас подходящей
+      структуры нет. Отсутствие искусственно созданных сигналов — ожидаемое поведение.</div>
     <div class="signal-grid" id="active-grid"></div>
 
     <!-- Why zero? The funnel below is the answer. Without it "no signals"
          is indistinguishable from "engine broken". -->
     <details class="card funnel-card" id="funnel-card">
-      <summary>Why were there no signals? — last scan rejection funnel</summary>
+      <summary>Почему сигналов нет? — причины отклонения на последнем сканировании</summary>
       <p class="muted small" id="funnel-intro">—</p>
       <table class="table compact" id="funnel-table">
-        <thead><tr><th>Gate (in evaluation order)</th><th class="num">Rejected</th><th class="num">Survivors</th></tr></thead>
+        <thead><tr><th>Проверка (по порядку)</th><th class="num">Отклонено</th><th class="num">Прошло</th></tr></thead>
         <tbody></tbody>
       </table>
-      <p class="muted small">Each gate only sees what survived the one above it. The gate that
-        drops the most is the one actually constraining the system — tune that one, not the
-        thresholds further down.</p>
+      <p class="muted small">Каждая проверка учитывает только результаты, прошедшие предыдущую.
+        Чаще всего сигналы ограничивает проверка с наибольшим числом отклонений — корректируйте
+        именно её, а не последующие пороги.</p>
     </details>
   </section>
 
   <!-- ============ RECENT SIGNALS ============ -->
   <section id="recent-signals" class="section">
-    <div class="section-head"><h2>5 · Recent Signals <span class="muted small">(latest 10, any status)</span></h2></div>
+    <div class="section-head"><h2>5 · Последние сигналы <span class="muted small">(10 последних, все статусы)</span></h2></div>
     <div class="card table-wrap">
       <table class="table compact" id="recent-table">
-        <thead><tr><th>Time</th><th>Symbol</th><th>Dir</th><th>Quality</th><th>Trigger</th><th>TP</th><th>SL</th><th>RR</th><th>Status</th></tr></thead>
+        <thead><tr><th>Время</th><th>Символ</th><th>Направление</th><th>Качество</th><th>Триггер</th><th>Тейк-профит</th><th>Стоп-лосс</th><th>Р/П</th><th>Статус</th></tr></thead>
         <tbody></tbody>
       </table>
-      <div class="empty small hidden" id="recent-empty">No signals generated yet — history builds as scans run every 15 minutes.</div>
+      <div class="empty small hidden" id="recent-empty">Сигналов пока нет — история будет формироваться по мере сканирования каждые 15 минут.</div>
     </div>
   </section>
 
   <!-- ============ PERFORMANCE ============ -->
   <section id="performance" class="section">
     <div class="section-head">
-      <h2>6 · Performance</h2>
+      <h2>6 · Результаты</h2>
       <div class="filter-pills" id="perf-range">
-        <button class="pill active" data-range="7">7D</button>
-        <button class="pill" data-range="30">30D</button>
-        <button class="pill" data-range="90">90D</button>
-        <button class="pill" data-range="0">ALL</button>
+        <button class="pill active" data-range="7">7 дн.</button>
+        <button class="pill" data-range="30">30 дн.</button>
+        <button class="pill" data-range="90">90 дн.</button>
+        <button class="pill" data-range="0">ВСЁ</button>
       </div>
     </div>
     <div class="grid grid-perf">
-      <div class="card stat"><span class="stat-label">Total Signals</span><span class="stat-value" id="pf-total">—</span><span class="stat-sub" id="pf-waiting">—</span></div>
-      <div class="card stat"><span class="stat-label">Resolved Trades</span><span class="stat-value" id="pf-resolved">—</span><span class="stat-sub" id="pf-split">—</span></div>
-      <div class="card stat"><span class="stat-label">Win Rate</span><span class="stat-value" id="pf-winrate">—</span><span class="stat-sub" id="pf-winrate-n">—</span></div>
-      <div class="card stat"><span class="stat-label">Profit Factor</span><span class="stat-value" id="pf-pf">—</span><span class="stat-sub">ΣR won ÷ |ΣR lost|</span></div>
-      <div class="card stat"><span class="stat-label">Average RR</span><span class="stat-value" id="pf-rr">—</span><span class="stat-sub" id="pf-score">—</span></div>
-      <div class="card stat"><span class="stat-label">Streaks (W / L)</span><span class="stat-value" id="pf-streaks">—</span><span class="stat-sub" id="pf-times">—</span></div>
+      <div class="card stat"><span class="stat-label">Всего сигналов</span><span class="stat-value" id="pf-total">—</span><span class="stat-sub" id="pf-waiting">—</span></div>
+      <div class="card stat"><span class="stat-label">Закрытые сделки</span><span class="stat-value" id="pf-resolved">—</span><span class="stat-sub" id="pf-split">—</span></div>
+      <div class="card stat"><span class="stat-label">Доля прибыльных</span><span class="stat-value" id="pf-winrate">—</span><span class="stat-sub" id="pf-winrate-n">—</span></div>
+      <div class="card stat"><span class="stat-label">Фактор прибыли</span><span class="stat-value" id="pf-pf">—</span><span class="stat-sub">ΣR прибыли ÷ |ΣR убытков|</span></div>
+      <div class="card stat"><span class="stat-label">Среднее Р/П</span><span class="stat-value" id="pf-rr">—</span><span class="stat-sub" id="pf-score">—</span></div>
+      <div class="card stat"><span class="stat-label">Серии (прибыль / убыток)</span><span class="stat-value" id="pf-streaks">—</span><span class="stat-sub" id="pf-times">—</span></div>
     </div>
     <div class="grid grid-charts">
-      <div class="card chart-card"><h3>Cumulative resolved trades (R)</h3><div id="chart-equity" class="chart"></div></div>
-      <div class="card chart-card"><h3>Win / loss distribution by quality</h3><div id="chart-quality" class="chart"></div></div>
-      <div class="card chart-card"><h3>LONG vs SHORT</h3><div id="chart-direction" class="chart"></div></div>
-      <div class="card chart-card"><h3>Outcome mix</h3><div id="chart-outcomes" class="chart"></div></div>
+      <div class="card chart-card"><h3>Накопительный результат закрытых сделок (R)</h3><div id="chart-equity" class="chart"></div></div>
+      <div class="card chart-card"><h3>Прибыль и убытки по качеству сигналов</h3><div id="chart-quality" class="chart"></div></div>
+      <div class="card chart-card"><h3>ЛОНГ и ШОРТ</h3><div id="chart-direction" class="chart"></div></div>
+      <div class="card chart-card"><h3>Распределение результатов</h3><div id="chart-outcomes" class="chart"></div></div>
     </div>
     <div class="grid grid-perf" style="margin-top:12px">
-      <div class="card stat"><span class="stat-label">Expectancy</span><span class="stat-value" id="pf-expectancy">—</span><span class="stat-sub">mean R per resolved trade</span></div>
-      <div class="card stat"><span class="stat-label">Max Drawdown</span><span class="stat-value" id="pf-maxdd">—</span><span class="stat-sub">peak-to-trough, R (all-time)</span></div>
-      <div class="card stat"><span class="stat-label">R Sharpe</span><span class="stat-value" id="pf-sharpe">—</span><span class="stat-sub">mean R ÷ std R (per-trade)</span></div>
-      <div class="card stat"><span class="stat-label">Avg Slippage</span><span class="stat-value" id="pf-slip">—</span><span class="stat-sub" id="pf-slip-n">trigger vs fill, gap opens</span></div>
-      <div class="card stat"><span class="stat-label">Monte Carlo (50th)</span><span class="stat-value" id="pf-mc">—</span><span class="stat-sub" id="pf-mc-sub">bootstrap of past R · not a prediction</span></div>
-      <div class="card stat"><span class="stat-label">Max DD (95th pct)</span><span class="stat-value" id="pf-mcdd">—</span><span class="stat-sub">bootstrap distribution of drawdown</span></div>
+      <div class="card stat"><span class="stat-label">Математическое ожидание</span><span class="stat-value" id="pf-expectancy">—</span><span class="stat-sub">среднее R на закрытую сделку</span></div>
+      <div class="card stat"><span class="stat-label">Макс. просадка</span><span class="stat-value" id="pf-maxdd">—</span><span class="stat-sub">от пика до минимума, R (за всё время)</span></div>
+      <div class="card stat"><span class="stat-label">Коэффициент Шарпа (R)</span><span class="stat-value" id="pf-sharpe">—</span><span class="stat-sub">среднее R ÷ стандартное отклонение R</span></div>
+      <div class="card stat"><span class="stat-label">Среднее проскальзывание</span><span class="stat-value" id="pf-slip">—</span><span class="stat-sub" id="pf-slip-n">триггер и цена исполнения при гэпах</span></div>
+      <div class="card stat"><span class="stat-label">Монте-Карло (50-й перцентиль)</span><span class="stat-value" id="pf-mc">—</span><span class="stat-sub" id="pf-mc-sub">моделирование по прошлым R · не прогноз</span></div>
+      <div class="card stat"><span class="stat-label">Макс. просадка (95-й перцентиль)</span><span class="stat-value" id="pf-mcdd">—</span><span class="stat-sub">распределение просадок по моделированию</span></div>
     </div>
     <div class="card" style="margin-top:12px">
-      <h3>Score calibration — historical win rate by quality tier (Wilson 95% CI)</h3>
+      <h3>Калибровка оценки — историческая доля прибыльных сигналов по уровням качества (95% ДИ Уилсона)</h3>
       <div class="table-wrap">
         <table class="table compact" id="calibration-table">
-          <thead><tr><th>Tier</th><th>Signals</th><th>Resolved</th><th>Wins</th><th>Losses</th><th>Win rate</th><th>95% CI (Wilson)</th></tr></thead>
+          <thead><tr><th>Уровень</th><th>Сигналы</th><th>Закрыто</th><th>Прибыль</th><th>Убыток</th><th>Доля прибыльных</th><th>95% ДИ (Уилсон)</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
-      <p class="muted small">Descriptive statistics of PAST outcomes per tier. Small samples are
-        statistically meaningless — the CI shows the honest uncertainty. This is NOT a probability
-        of future wins.</p>
+      <p class="muted small">Описательная статистика ПРОШЛЫХ результатов по уровням. На малой выборке
+        статистические выводы ненадёжны — доверительный интервал показывает неопределённость.
+        Это НЕ вероятность будущей прибыли.</p>
     </div>
-    <p class="muted small">Win rate = wins ÷ (wins + losses). WAITING / EXPIRED / AMBIGUOUS / CANCELLED
-      signals are excluded from the denominator. Sample sizes are shown — small samples are not
-      statistically meaningful. No probability claims are made.</p>
+    <p class="muted small">Доля прибыльных = прибыльные ÷ (прибыльные + убыточные). Сигналы, которые
+      ОЖИДАЮТ / ИСТЕКЛИ / НЕОДНОЗНАЧНЫ / ОТМЕНЕНЫ, не входят в знаменатель. Размер выборки показан;
+      малые выборки статистически ненадёжны. Вероятностные прогнозы не делаются.</p>
   </section>
 
   <!-- ============ SIGNAL HISTORY ============ -->
   <section id="signal-history" class="section">
-    <div class="section-head"><h2>7 · Signal History</h2></div>
+    <div class="section-head"><h2>7 · История сигналов</h2></div>
     <div class="card">
       <div class="history-controls">
-        <input type="search" id="hist-search" placeholder="Filter symbol…">
+        <input type="search" id="hist-search" placeholder="Фильтр по символу…">
         <div class="filter-pills" id="hist-direction">
-          <button class="pill active" data-d="all">All</button>
-          <button class="pill" data-d="long">LONG</button>
-          <button class="pill" data-d="short">SHORT</button>
+          <button class="pill active" data-d="all">Все</button>
+          <button class="pill" data-d="long">ЛОНГ</button>
+          <button class="pill" data-d="short">ШОРТ</button>
         </div>
         <div class="filter-pills" id="hist-quality">
-          <button class="pill active" data-q="all">All</button>
+          <button class="pill active" data-q="all">Все</button>
           <button class="pill" data-q="A+">A+</button>
           <button class="pill" data-q="A">A</button>
           <button class="pill" data-q="B+">B+</button>
         </div>
         <div class="filter-pills" id="hist-outcome">
-          <button class="pill active" data-o="all">All</button>
-          <button class="pill" data-o="WIN">WIN</button>
-          <button class="pill" data-o="LOSS">LOSS</button>
-          <button class="pill" data-o="EXPIRED">EXPIRED</button>
-          <button class="pill" data-o="AMBIGUOUS">AMBIGUOUS</button>
+          <button class="pill active" data-o="all">Все</button>
+          <button class="pill" data-o="WIN">Прибыль</button>
+          <button class="pill" data-o="LOSS">Убыток</button>
+          <button class="pill" data-o="EXPIRED">Истёк</button>
+          <button class="pill" data-o="AMBIGUOUS">Неоднозначно</button>
         </div>
         <div class="filter-pills" id="hist-range">
-          <button class="pill active" data-range="7">7D</button>
-          <button class="pill" data-range="30">30D</button>
-          <button class="pill" data-range="90">90D</button>
-          <button class="pill" data-range="0">ALL</button>
+          <button class="pill active" data-range="7">7 дн.</button>
+          <button class="pill" data-range="30">30 дн.</button>
+          <button class="pill" data-range="90">90 дн.</button>
+          <button class="pill" data-range="0">ВСЁ</button>
         </div>
-        <button class="pill" id="csv-export" title="Export the filtered history to CSV">⬇ Export CSV</button>
+        <button class="pill" id="csv-export" title="Экспортировать отфильтрованную историю в CSV">⬇ Экспорт CSV</button>
       </div>
       <div class="table-wrap">
         <table class="table" id="history-table">
           <thead><tr>
-            <th>Time</th><th>Symbol</th><th>Dir</th><th>Score</th><th>Quality</th>
-            <th>Trigger</th><th>Entry Zone</th><th>TP</th><th>SL</th><th>RR</th>
-            <th>Status</th><th>Outcome</th><th>Duration</th>
+            <th>Время</th><th>Символ</th><th>Направление</th><th>Оценка</th><th>Качество</th>
+            <th>Триггер</th><th>Зона входа</th><th>Тейк-профит</th><th>Стоп-лосс</th><th>Р/П</th>
+            <th>Статус</th><th>Результат (R)</th><th>Длительность</th>
           </tr></thead>
           <tbody></tbody>
         </table>
-        <div class="empty small hidden" id="history-empty">No signals match the current filters.</div>
+        <div class="empty small hidden" id="history-empty">Нет сигналов, соответствующих выбранным фильтрам.</div>
       </div>
       <div class="muted small" id="history-count"></div>
     </div>
@@ -498,78 +498,82 @@ body.data-stale #health-notice {
 
   <!-- ============ METHODOLOGY ============ -->
   <section id="methodology" class="section">
-    <div class="section-head"><h2>8 · Methodology</h2></div>
+    <div class="section-head"><h2>8 · Методология</h2></div>
     <div class="card methodology">
-      <details open><summary>Timeframe model</summary>
-        <p><strong>4H — macro regime.</strong> EMA 20/50/200 stack + ADX classify each pair as
-        TRENDING_UP / TRENDING_DOWN / RANGING / MIXED. RANGING markets are hard-rejected.
-        <strong>1H — directional confirmation.</strong> The same stack must agree with the trade
-        direction. <strong>15M — signal generation.</strong> All entries, stops and targets are
-        derived from 15M structure. 5M is never used as a primary timeframe.</p></details>
-      <details><summary>Market structure (swing → BOS / CHoCH)</summary>
-        <p>Swing highs/lows are 2-bar fractals, only usable once <em>confirmed</em> two bars later
-        (strictly no lookahead). A <strong>BOS</strong> is a <em>close</em> beyond the most recent
-        confirmed swing in the trend direction (continuation). A <strong>CHoCH</strong> is a close
-        against the established trend (character change). Wick breaks never count. HH/HL/LH/LL and
-        equal-high/low pools (ATR tolerance) map the structure sequence.</p></details>
-      <details><summary>Liquidity sweep</summary>
-        <p>A candle wicks beyond a prior confirmed swing high/low (excursion ≤ 1× ATR) but
-        <em>closes back</em> on the original side — a stop-hunt rejection proxy. Real
-        breakout-and-acceptance is not classified as a sweep.</p></details>
-      <details><summary>Displacement · Fair Value Gap · Order Block</summary>
-        <p><strong>Displacement:</strong> candle body ≥ 1.5× ATR (institutional imbalance proxy).
-        <strong>FVG (3-candle model):</strong> candle-3 low leaves a gap above candle-1 high
-        (bullish) or below its low (bearish); gaps smaller than 0.1× ATR are ignored.
-        <strong>Order Block:</strong> the last opposite-colour candle before a displacement that
-        broke structure; zone = that candle's full range. These are price-action proxies — the
-        system does not claim to see real institutional orders.</p></details>
-      <details><summary>Entry, stop, target</summary>
-        <p>Signals are <em>limit-of-intention</em> style: LONG trigger = confirmation-candle high
-        + 0.1× ATR (buy-stop); entry zone = trigger − 0.5× ATR → trigger. A signal stays
-        WAITING_TRIGGER until real price trades through the trigger. Stop = swept invalidation
-        structure ± 0.5× ATR buffer (never a fixed percentage; rejected if &gt; 3.5× ATR).
-        Targets are the nearest <em>real</em> swing-liquidity levels offering RR ≥ 2.5, preferring
-        ≥ 3R when structure allows. Setups whose nearest realistic liquidity cannot fund the RR
-        are rejected — TP is never fabricated.</p></details>
-      <details><summary>Confluence scoring (100 points)</summary>
-        <p>HTF alignment 20 · market structure 20 · liquidity/SMC 20 · momentum 15 · volume 10 ·
-        volatility 5 · risk/reward 10. Tiers: <strong>A+ ≥ 90, A ≥ 85, B+ ≥ 80</strong> — anything
-        below 80 is never published. The score ranks confluence quality; it is NOT a win
-        probability.</p></details>
-      <details><summary>Hard rejection rules</summary>
-        <p>Regardless of score, a setup is rejected when: 4H and 1H both oppose the direction;
-        RR &lt; 2.5; 4H regime is RANGING; ADX &lt; 15 with no emerging-trend evidence (DI aligned
-        + ADX rising / DI spread ≥ 3); relative volume &lt; 1.2×; stop distance abnormal; entry
-        pressed against major opposing structure; price has already displaced too far (late
-        entry); data stale or candles missing; the symbol already has an active same-direction
-        signal; a duplicate setup is inside the cooldown window; or any data-integrity check
-        fails. Signals can never depend on future candles (replay-verified).</p></details>
-      <details><summary>Lifecycle &amp; outcome engine</summary>
-        <p>WAITING_TRIGGER → TRIGGERED (price trades the trigger; gap opens fill at the open) →
-        WIN (TP) / LOSS (SL) / AMBIGUOUS (both touched in one candle and 1-minute data cannot
-        determine order — never counted as a win) / CANCELLED (max holding 4h) / EXPIRED (no
-        trigger within 12 × 15m candles). Signals are immutable after generation: entry, trigger,
-        SL and TP are never rewritten (no repainting).</p></details>
-      <details><summary>Data source &amp; failure policy</summary>
-        <p>Binance USDⓈ-M public market data only (no API key, no account access). If data cannot
-        be retrieved, the scan is marked degraded/failed, previous valid data is retained, and no
-        simulated values are ever produced. Frontend prices are labelled LIVE only when the
-        browser successfully refreshed them from the exchange.</p></details>
-      <p class="muted">This system provides analytical signals only and does not guarantee profitability.</p>
+      <details open><summary>Модель таймфреймов</summary>
+        <p><strong>4H — макрорежим.</strong> Совокупность EMA 20/50/200 и ADX классифицирует каждую
+        пару как ВОСХОДЯЩИЙ ТРЕНД / НИСХОДЯЩИЙ ТРЕНД / БОКОВОЕ ДВИЖЕНИЕ / СМЕШАННЫЙ РЕЖИМ.
+        Боковой рынок безусловно отклоняется. <strong>1H — подтверждение направления.</strong>
+        Та же совокупность индикаторов должна совпадать с направлением сделки.
+        <strong>15M — генерация сигнала.</strong> Все входы, стопы и цели определяются по структуре
+        15M. Таймфрейм 5M не используется как основной.</p></details>
+      <details><summary>Структура рынка (свинг → BOS / CHoCH)</summary>
+        <p>Свинг-максимумы и минимумы определяются фракталами по двум свечам и используются только
+        после <em>подтверждения</em> ещё через две свечи (без заглядывания вперёд). <strong>BOS</strong>
+        — закрытие свечи за последним подтверждённым свингом по направлению тренда (продолжение).
+        <strong>CHoCH</strong> — закрытие против текущего тренда (смена характера). Проколы тенью
+        свечи не учитываются. HH/HL/LH/LL и скопления равных максимумов/минимумов (с допуском ATR)
+        описывают последовательность структуры.</p></details>
+      <details><summary>Снятие ликвидности</summary>
+        <p>Тень свечи выходит за предыдущий подтверждённый свинг-максимум или минимум (не более
+        1× ATR), но свеча <em>закрывается обратно</em> с исходной стороны — это признак возможного
+        ложного пробоя и сбора стоп-приказов. Настоящий пробой с закреплением не считается снятием
+        ликвидности.</p></details>
+      <details><summary>Импульс · зона неэффективности (FVG) · блок ордеров</summary>
+        <p><strong>Импульс:</strong> тело свечи ≥ 1,5× ATR (приближение к институциональному дисбалансу).
+        <strong>FVG (модель трёх свечей):</strong> минимум третьей свечи оставляет разрыв выше максимума
+        первой (бычий) или ниже её минимума (медвежий); разрывы менее 0,1× ATR игнорируются.
+        <strong>Блок ордеров:</strong> последняя свеча противоположного цвета перед импульсом,
+        сломавшим структуру; зона равна полному диапазону этой свечи. Это признаки ценового движения,
+        система не утверждает, что видит реальные институциональные ордера.</p></details>
+      <details><summary>Вход, стоп и цель</summary>
+        <p>Сигналы используют предполагаемый лимитный вход: триггер ЛОНГ = максимум подтверждающей
+        свечи + 0,1× ATR (стоп-приказ на покупку); зона входа = триггер − 0,5× ATR → триггер.
+        Сигнал ОЖИДАЕТ ТРИГГЕРА, пока реальная цена не пересечёт уровень. Стоп = структура
+        инвалидации снятия ликвидности ± буфер 0,5× ATR (не фиксированный процент; отклоняется,
+        если расстояние &gt; 3,5× ATR). Цели — ближайшие <em>реальные</em> уровни свинг-ликвидности
+        с Р/П ≥ 2,5, предпочтительно ≥ 3R, если позволяет структура. Конфигурации, где ближайшая
+        реалистичная ликвидность не обеспечивает Р/П, отклоняются — тейк-профит не выдумывается.</p></details>
+      <details><summary>Оценка конъюнкции (100 баллов)</summary>
+        <p>Согласованность старших таймфреймов — 20 · структура рынка — 20 · ликвидность/SMC — 20 ·
+        импульс — 15 · объём — 10 · волатильность — 5 · риск/прибыль — 10. Уровни:
+        <strong>A+ ≥ 90, A ≥ 85, B+ ≥ 80</strong> — сигналы с оценкой ниже 80 не публикуются.
+        Балл ранжирует качество конъюнкции, но НЕ является вероятностью прибыли.</p></details>
+      <details><summary>Жёсткие правила отклонения</summary>
+        <p>Независимо от оценки конфигурация отклоняется, если 4H и 1H оба направлены против сделки;
+        Р/П &lt; 2,5; на 4H боковой рынок; ADX &lt; 15 без признаков формирования тренда
+        (согласованный DI и растущий ADX / разница DI ≥ 3); относительный объём &lt; 1,2×;
+        расстояние до стопа аномально; вход слишком близок к важной противоположной структуре;
+        цена уже прошла слишком далеко (поздний вход); данные устарели или отсутствуют свечи;
+        по символу уже есть активный сигнал в том же направлении; повторная конфигурация попала
+        в период ожидания; либо не пройдена проверка целостности данных. Сигналы не зависят от
+        будущих свечей (проверено воспроизведением).</p></details>
+      <details><summary>Жизненный цикл и определение результата</summary>
+        <p>ОЖИДАЕТ ТРИГГЕРА → АКТИВЕН (цена пересекает триггер; гэп исполняется по цене открытия) →
+        ПРИБЫЛЬ (TP) / УБЫТОК (SL) / НЕОДНОЗНАЧНО (оба уровня достигнуты в одной свече, порядок
+        нельзя установить по минутным данным — никогда не засчитывается как прибыль) / ОТМЕНЁН
+        (максимальное удержание 4 ч) / ИСТЁК (триггер не достигнут за 12 свечей по 15 мин.).
+        После создания сигналы неизменны: вход, триггер, SL и TP не переписываются (без перерисовки).</p></details>
+      <details><summary>Источник данных и обработка ошибок</summary>
+        <p>Только общедоступные рыночные данные Binance USDⓈ-M (без API-ключа и доступа к аккаунту).
+        Если данные получить не удалось, сканирование помечается как неполное или неудачное,
+        сохраняются предыдущие корректные данные, симулированные значения не создаются.
+        Цены интерфейса помечаются как актуальные, только если браузер успешно обновил их с биржи.</p></details>
+      <p class="muted">Система предоставляет только аналитические сигналы и не гарантирует прибыльность.</p>
     </div>
   </section>
 
   <!-- ============ SYSTEM LOGS ============ -->
   <section id="system-logs" class="section">
-    <div class="section-head"><h2>9 · System Logs <span class="muted small">(latest scan events)</span></h2></div>
+    <div class="section-head"><h2>9 · Журнал системы <span class="muted small">(последние события сканирования)</span></h2></div>
     <div class="card log-box"><pre id="log-box">—</pre></div>
   </section>
 
   <footer class="footer">
-    <p>Crypto 15M Signal Scanner · deterministic rule-based engine · zero-cost infrastructure
+    <p>Сканер криптосигналов 15M · детерминированная система на основе правил · бесплатная инфраструктура
       (GitHub Actions + Cloudflare Pages) · <span id="ft-version"></span></p>
-    <p class="muted small">Market data: Binance public API. Analytical signals only — no trade
-      execution, no guarantees. Trade decisions are entirely your own responsibility.</p>
+    <p class="muted small">Рыночные данные: общедоступный API Binance. Только аналитические сигналы —
+      без исполнения сделок и гарантий. Решения о торговле вы принимаете самостоятельно.</p>
   </footer>
 </main>
 
@@ -598,25 +602,42 @@ const PRICE_ENDPOINTS = [
 
 const TZ = "Asia/Kuala_Lumpur";
 const $ = (id) => document.getElementById(id);
-const fmtTime = (ms) => ms ? new Date(ms).toLocaleString("en-MY", {
+const fmtTime = (ms) => ms ? new Date(ms).toLocaleString("ru-RU", {
   timeZone: TZ, hour12: false, day: "2-digit", month: "short",
   hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "—";
-const fmtClock = (ms) => ms ? new Date(ms).toLocaleTimeString("en-MY", {
+const fmtClock = (ms) => ms ? new Date(ms).toLocaleTimeString("ru-RU", {
   timeZone: TZ, hour12: false }) : "—";
 const fmtPrice = (v) => v == null ? "—" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 6 });
 const fmtAgo = (ms) => {
   if (!ms) return "—";
   const s = Math.max(0, (Date.now() - ms) / 1000);
-  if (s < 90) return `${Math.round(s)}s ago`;
-  if (s < 5400) return `${Math.round(s / 60)} min ago`;
-  return `${(s / 3600).toFixed(1)} h ago`;
+  if (s < 90) return `${Math.round(s)} сек. назад`;
+  if (s < 5400) return `${Math.round(s / 60)} мин. назад`;
+  return `${(s / 3600).toFixed(1)} ч назад`;
 };
 const fmtDur = (ms) => {
   if (ms == null) return "—";
   const m = Math.round(ms / 60000);
-  if (m < 60) return `${m}m`;
-  return `${Math.floor(m / 60)}h ${m % 60}m`;
+  if (m < 60) return `${m} мин.`;
+  return `${Math.floor(m / 60)} ч ${m % 60} мин.`;
 };
+
+const UI_LABELS = {
+  HEALTHY: "НОРМА", DEGRADED: "СБОЙ", STALE: "УСТАРЕЛИ", OFFLINE: "НЕТ СВЯЗИ",
+  FAILED: "ОШИБКА", UNKNOWN: "НЕИЗВЕСТНО", OK: "РАБОТАЕТ", FRESH: "АКТУАЛЬНЫЕ",
+  LIVE: "АКТУАЛЬНЫЕ",
+  WAITING_TRIGGER: "ОЖИДАЕТ ТРИГГЕРА", TRIGGERED: "АКТИВЕН",
+  WIN: "ПРИБЫЛЬ", LOSS: "УБЫТОК", EXPIRED: "ИСТЁК", AMBIGUOUS: "НЕОДНОЗНАЧНО",
+  CANCELLED: "ОТМЕНЁН",
+  TRENDING_UP: "ВОСХОДЯЩИЙ ТРЕНД", TRENDING_DOWN: "НИСХОДЯЩИЙ ТРЕНД",
+  RANGING: "БОКОВОЕ ДВИЖЕНИЕ", MIXED: "СМЕШАННЫЙ",
+  bullish: "бычий", bearish: "медвежий", neutral: "нейтральный", unknown: "неизвестно",
+  strong_bullish: "сильно бычий", strong_bearish: "сильно медвежий",
+  bullish_alignment: "бычье согласование", bearish_alignment: "медвежье согласование",
+  DISCOUNT: "ДИСКОНТ", PREMIUM: "ПРЕМИЯ",
+  ASIA: "АЗИЯ", LONDON: "ЛОНДОН", NEW_YORK: "НЬЮ-ЙОРК", OFF: "ВНЕ СЕССИИ",
+};
+const uiLabel = (value) => UI_LABELS[value] || String(value ?? "—").replaceAll("_", " ");
 
 const state = {
   signals: [], status: null, snapshots: [], performance: null, screener: null,
@@ -707,7 +728,7 @@ function renderAll() {
   renderPerformance();
   renderHistory();
   renderLogs();
-  $("ft-version").textContent = state.status?.version ? `engine v${state.status.version}` : "";
+  $("ft-version").textContent = state.status?.version ? `версия движка ${state.status.version}` : "";
 }
 
 /* Health as reported by the last scan is a statement about THAT scan, not
@@ -739,48 +760,48 @@ function renderTopChips() {
   const { level: health, age, stale } = effectiveHealth();
   const chip = $("chip-health");
   chip.textContent =
-    health === "HEALTHY" ? "SYSTEM ONLINE" :
-    health === "DEGRADED" ? "DEGRADED" :
-    health === "STALE" ? "DATA STALE" :
-    health === "OFFLINE" ? "SCANNER OFFLINE" :
-    health === "FAILED" ? "SYSTEM OFFLINE" : "…";
+    health === "HEALTHY" ? "СИСТЕМА РАБОТАЕТ" :
+    health === "DEGRADED" ? "СБОЙ В РАБОТЕ" :
+    health === "STALE" ? "ДАННЫЕ УСТАРЕЛИ" :
+    health === "OFFLINE" ? "СКАНЕР НЕ РАБОТАЕТ" :
+    health === "FAILED" ? "СИСТЕМА НЕ РАБОТАЕТ" : "…";
   chip.className = "chip " + (health === "HEALTHY" ? "chip-ok" :
     (health === "DEGRADED" || health === "STALE") ? "chip-warn" : "chip-bad");
   const last = st?.lastScan?.executedAt;
   // Always show how old the data is, not just when the scan happened -- a
   // bare timestamp reads as "current" to anyone who does not check the date.
   $("chip-lastscan").textContent = last
-    ? `last scan ${fmtClock(last)} MYT · ${fmtAgo(last)}`
-    : "last scan —";
+    ? `последнее сканирование ${fmtClock(last)} MYT · ${fmtAgo(last)}`
+    : "последнее сканирование —";
   const next = st?.nextExpectedScanAt;
-  $("chip-nextscan").textContent = next ? `next ~${fmtClock(next)} MYT` : "next —";
+  $("chip-nextscan").textContent = next ? `следующее ~${fmtClock(next)} MYT` : "следующее —";
   const pm = $("chip-price-mode");
   if (state.liveOk) {
-    pm.textContent = `LIVE PRICE ${fmtClock(state.liveAt)}`;
+    pm.textContent = `АКТУАЛЬНАЯ ЦЕНА ${fmtClock(state.liveAt)}`;
     pm.className = "chip chip-ok";
   } else {
-    pm.textContent = "price: scan snapshot";
+    pm.textContent = "цена: на момент сканирования";
     pm.className = "chip";
   }
   $("data-updated").textContent = state.lastDataUpdate
-    ? `Last data update: ${fmtTime(state.lastDataUpdate)}${state.embeddedLoaded ? " (embedded snapshot — offline file)" : ""}`
-    : "Last data update: —";
+    ? `Обновление данных: ${fmtTime(state.lastDataUpdate)}${state.embeddedLoaded ? " (встроенный снимок — автономный файл)" : ""}`
+    : "Обновление данных: —";
 
   const notice = $("health-notice");
-  const ageTxt = age != null ? fmtDur(age) : "unknown";
+  const ageTxt = age != null ? fmtDur(age) : "неизвестно";
   if (health === "OFFLINE") {
-    notice.textContent = `⛔ No successful scan for ${ageTxt}. The scheduler appears to be stopped — ` +
-      `everything below is a historical snapshot, NOT the current market. Do not act on these levels.`;
+    notice.textContent = `⛔ Успешного сканирования не было ${ageTxt}. Похоже, планировщик остановлен — ` +
+      `всё ниже является историческим снимком, а НЕ текущим состоянием рынка. Не принимайте решения по этим уровням.`;
     notice.classList.remove("hidden");
   } else if (health === "STALE") {
-    notice.textContent = `⚠ Data is ${ageTxt} old (scans are expected every 15 min). ` +
-      `Scheduled runs were delayed or skipped — treat prices and signals as out of date.`;
+    notice.textContent = `⚠ Данные устарели на ${ageTxt} (сканирование ожидается каждые 15 мин.). ` +
+      `Запуски были задержаны или пропущены — цены и сигналы могут быть неактуальны.`;
     notice.classList.remove("hidden");
   } else if (health === "FAILED") {
-    notice.textContent = "⚠ Last scan FAILED — API unreachable. Showing the last successful scan data. No simulated data is ever shown.";
+    notice.textContent = "⚠ ПОСЛЕДНЕЕ сканирование завершилось ошибкой — API недоступен. Показаны данные последнего успешного сканирования. Симулированные данные не используются.";
     notice.classList.remove("hidden");
   } else if (health === "DEGRADED") {
-    notice.textContent = "⚠ Last scan completed with degraded data quality (some symbols failed or data delayed).";
+    notice.textContent = "⚠ Последнее сканирование завершилось с неполными данными (часть символов не обработана или данные задержаны).";
     notice.classList.remove("hidden");
   } else notice.classList.add("hidden");
   document.body.classList.toggle("data-stale", stale);
@@ -790,27 +811,27 @@ function renderStatus() {
   const st = state.status; if (!st) return;
   const ls = st.lastScan || {};
   const eff = effectiveHealth();
-  $("st-system").textContent = eff.level;
+  $("st-system").textContent = uiLabel(eff.level);
   $("st-health-sub").textContent = eff.stale
-    ? `data ${fmtDur(eff.age)} old · scan reported ${st.health ?? "—"}`
-    : (ls.status ? `scan ${ls.status}` : "—");
+    ? `данные устарели на ${fmtDur(eff.age)} · статус сканирования: ${uiLabel(st.health)}`
+    : (ls.status ? `сканирование: ${uiLabel(ls.status)}` : "—");
   $("st-lastscan").textContent = ls.executedAt
     ? `${fmtClock(ls.executedAt)} (${fmtAgo(ls.executedAt)})` : "—";
-  $("st-jitter").textContent = ls.jitterSeconds != null ? `scheduled ${fmtClock(ls.scheduledAt)} · jitter ${ls.jitterSeconds}s` : "—";
+  $("st-jitter").textContent = ls.jitterSeconds != null ? `по расписанию ${fmtClock(ls.scheduledAt)} · отклонение ${ls.jitterSeconds} с` : "—";
   $("st-nextscan").textContent = st.nextExpectedScanAt ? fmtClock(st.nextExpectedScanAt) : "—";
-  $("st-duration").textContent = ls.durationMs != null ? (ls.durationMs / 1000).toFixed(1) + "s" : "—";
-  $("st-symbols").textContent = `${ls.symbolsValid ?? 0}/${ls.symbolsScanned ?? 0} valid · ${ls.dataFailures ?? 0} failed`;
-  $("st-universe").textContent = `${ls.universeSize ?? st.universeSize ?? "—"} pairs`;
-  $("st-universe-src").textContent = ls.universeSource ? `via ${ls.universeSource}` : "—";
+  $("st-duration").textContent = ls.durationMs != null ? (ls.durationMs / 1000).toFixed(1) + " с" : "—";
+  $("st-symbols").textContent = `${ls.symbolsValid ?? 0}/${ls.symbolsScanned ?? 0} обработано · ошибок: ${ls.dataFailures ?? 0}`;
+  $("st-universe").textContent = `${ls.universeSize ?? st.universeSize ?? "—"} пар`;
+  $("st-universe-src").textContent = ls.universeSource ? `источник: ${ls.universeSource}` : "—";
   const api = ls.apiHealth ?? "—";
-  $("st-api").textContent = api;
-  $("st-api-reqs").textContent = ls.apiStats ? `${ls.apiStats.requests ?? 0} req · ${ls.apiStats.errors ?? 0} err · ${ls.apiStats.retries ?? 0} retry` : "—";
+  $("st-api").textContent = uiLabel(api);
+  $("st-api-reqs").textContent = ls.apiStats ? `${ls.apiStats.requests ?? 0} запросов · ошибок: ${ls.apiStats.errors ?? 0} · повторов: ${ls.apiStats.retries ?? 0}` : "—";
   const fresh = ls.dataFreshness ?? {};
-  $("st-fresh").textContent = fresh.label ?? "—";
-  $("st-fresh-age").textContent = fresh.ageSeconds != null ? `candle age ${fmtDur(fresh.ageSeconds * 1000)}` : "—";
+  $("st-fresh").textContent = uiLabel(fresh.label);
+  $("st-fresh-age").textContent = fresh.ageSeconds != null ? `возраст свечи: ${fmtDur(fresh.ageSeconds * 1000)}` : "—";
   const active = state.signals.filter(s => s.status === "WAITING_TRIGGER" || s.status === "TRIGGERED");
   $("st-active").textContent = active.length;
-  $("st-active-sub").textContent = `${active.filter(s => s.status === "TRIGGERED").length} triggered · ${active.filter(s => s.status === "WAITING_TRIGGER").length} waiting`;
+  $("st-active-sub").textContent = `${active.filter(s => s.status === "TRIGGERED").length} активных · ${active.filter(s => s.status === "WAITING_TRIGGER").length} ожидают`;
 }
 
 function renderOverview() {
@@ -827,11 +848,11 @@ function renderOverview() {
     seg.className = "seg";
     seg.style.background = colors[k] || "var(--muted)";
     seg.style.width = `${(v / total) * 100}%`;
-    seg.title = `${k}: ${v}`;
+    seg.title = `${uiLabel(k)}: ${v}`;
     if (v / total > 0.08) seg.textContent = v;
     bar.appendChild(seg);
     const li = document.createElement("span");
-    li.innerHTML = `<span class="dot" style="background:${colors[k]}"></span>${k.replace("_", " ")} · ${v} (${Math.round(100 * v / total)}%)`;
+    li.innerHTML = `<span class="dot" style="background:${colors[k]}"></span>${uiLabel(k)} · ${v} (${Math.round(100 * v / total)}%)`;
     legend.appendChild(li);
   }
   const top = snap.topVolume || [];
@@ -845,7 +866,7 @@ function renderScreener() {
   const tbody = document.querySelector("#screener-table tbody");
   const rows = state.screener?.rows || [];
   $("screener-meta").textContent = rows.length
-    ? `${rows.length} pairs · snapshot ${fmtTime(state.screener.generatedAt)} · source ${state.screener.universeSource || "—"}`
+    ? `${rows.length} пар · снимок ${fmtTime(state.screener.generatedAt)} · источник: ${state.screener.universeSource || "—"}`
     : "";
   $("screener-empty").classList.toggle("hidden", rows.length > 0);
   let list = rows;
@@ -866,10 +887,10 @@ function renderScreener() {
       <td class="muted">${r.rank || ""}</td>
       <td><b>${r.symbol}</b></td>
       <td>${fmtPrice(r.price)}</td>
-      <td class="${biasCls(r.bias1d)}">${(r.bias1d || "—").replace("strong_", "s.").replace("_", " ")}</td>
-      <td class="${biasCls(r.bias4h)}">${(r.bias4h || "—").replace("strong_", "s.").replace("_", " ")}</td>
-      <td class="${biasCls(r.bias1h)}">${(r.bias1h || "—").replace("strong_", "s.").replace("_", " ")}</td>
-      <td>${r.regime || "—"}</td>
+      <td class="${biasCls(r.bias1d)}">${uiLabel(r.bias1d)}</td>
+      <td class="${biasCls(r.bias4h)}">${uiLabel(r.bias4h)}</td>
+      <td class="${biasCls(r.bias1h)}">${uiLabel(r.bias1h)}</td>
+      <td>${uiLabel(r.regime)}</td>
       <td>${r.rsi == null ? "—" : r.rsi.toFixed(0)}</td>
       <td>${r.adx == null ? "—" : r.adx.toFixed(0)}</td>
       <td>${r.atrPercent == null ? "—" : r.atrPercent.toFixed(2)}</td>
@@ -883,21 +904,21 @@ function signalCard(s) {
   const long = s.direction === "LONG";
   const live = state.livePrices[s.symbol];
   const price = state.liveOk && live != null ? live : s.currentPrice;
-  const priceLbl = state.liveOk && live != null ? "LIVE MARKET PRICE" : "PRICE (SCAN)";
+  const priceLbl = state.liveOk && live != null ? "АКТУАЛЬНАЯ ЦЕНА" : "ЦЕНА НА МОМЕНТ СКАНИРОВАНИЯ";
   const trigger = s.triggerPrice;
   const gapPct = trigger ? ((price - trigger) / trigger * 100) : null;
   const gapTxt = gapPct == null ? "" :
     (s.status === "WAITING_TRIGGER"
-      ? (long ? `needs +${Math.max(0, ((trigger - price) / price) * 100).toFixed(2)}% to trigger`
-              : `needs −${Math.max(0, ((price - trigger) / price) * 100).toFixed(2)}% to trigger`)
-      : `filled @ ${fmtPrice(s.entryPrice)}`);
+      ? (long ? `до срабатывания +${Math.max(0, ((trigger - price) / price) * 100).toFixed(2)}%`
+              : `до срабатывания −${Math.max(0, ((price - trigger) / price) * 100).toFixed(2)}%`)
+      : `исполнено по ${fmtPrice(s.entryPrice)}`);
   const zone = Array.isArray(s.entryZone) ? s.entryZone : [null, null];
   const f = s.fvg, ob = s.orderBlock;
   const card = document.createElement("div");
   card.className = `sig-card ${long ? "long" : "short"}`;
   card.innerHTML = `
     <div class="sig-head">
-      <span class="sig-symbol">${s.symbol} <span class="sig-dir">${s.direction}</span></span>
+      <span class="sig-symbol">${s.symbol} <span class="sig-dir">${s.direction === "LONG" ? "ЛОНГ" : "ШОРТ"}</span></span>
       <span class="sig-quality q-${s.quality}">${s.quality} · ${Number(s.score).toFixed(1)}/100</span>
     </div>
     <div class="sig-price-row">
@@ -906,37 +927,37 @@ function signalCard(s) {
         <div class="val">${fmtPrice(price)}</div>
       </div>
       <div class="price-box">
-        <span class="lbl">TRIGGER</span>
+        <span class="lbl">ТРИГГЕР</span>
         <div class="val">${fmtPrice(trigger)}</div>
         <div class="trigger-gap">${gapTxt}</div>
       </div>
     </div>
     <div class="sig-levels">
-      <div class="lvl"><span class="lbl">Entry zone</span><div class="val">${fmtPrice(zone[0])}–${fmtPrice(zone[1])}</div></div>
-      <div class="lvl tp"><span class="lbl">Take profit</span><div class="val">${fmtPrice(s.takeProfit)}</div></div>
-      <div class="lvl sl"><span class="lbl">Stop loss</span><div class="val">${fmtPrice(s.stopLoss)}</div></div>
-      <div class="lvl rr"><span class="lbl">Risk / reward</span><div class="val">1 : ${Number(s.riskReward).toFixed(2)}</div></div>
-      <div class="lvl"><span class="lbl">4H bias</span><div class="val">${(s.htf4hBias || "—").replace("_", " ")}</div></div>
-      <div class="lvl"><span class="lbl">1H bias</span><div class="val">${(s.htf1hBias || "—").replace("_", " ")}</div></div>
+      <div class="lvl"><span class="lbl">Зона входа</span><div class="val">${fmtPrice(zone[0])}–${fmtPrice(zone[1])}</div></div>
+      <div class="lvl tp"><span class="lbl">Тейк-профит</span><div class="val">${fmtPrice(s.takeProfit)}</div></div>
+      <div class="lvl sl"><span class="lbl">Стоп-лосс</span><div class="val">${fmtPrice(s.stopLoss)}</div></div>
+      <div class="lvl rr"><span class="lbl">Риск / прибыль</span><div class="val">1 : ${Number(s.riskReward).toFixed(2)}</div></div>
+      <div class="lvl"><span class="lbl">Тренд 4H</span><div class="val">${uiLabel(s.htf4hBias)}</div></div>
+      <div class="lvl"><span class="lbl">Тренд 1H</span><div class="val">${uiLabel(s.htf1hBias)}</div></div>
     </div>
     <div class="sig-meta">
-      <span class="tag on">sweep ${s.liquiditySweep ? "@" + fmtPrice(s.liquiditySweep.level) : "—"}</span>
+      <span class="tag on">снятие ликвидности ${s.liquiditySweep ? "@" + fmtPrice(s.liquiditySweep.level) : "—"}</span>
       <span class="tag ${s.structure?.event?.startsWith("CHoCH") ? "on" : ""}">${s.structure?.event ?? "—"}</span>
-      <span class="tag ${s.displacement ? "on" : "off"}">displacement ${s.displacement ? "✓" : "✗"}</span>
+      <span class="tag ${s.displacement ? "on" : "off"}">импульс ${s.displacement ? "✓" : "✗"}</span>
       <span class="tag ${f ? "on" : "off"}">FVG ${f ? "@" + fmtPrice(f.bottom) + "–" + fmtPrice(f.top) : "✗"}</span>
-      <span class="tag ${ob ? "on" : "off"}">OB ${ob ? "@" + fmtPrice(ob.bottom) + "–" + fmtPrice(ob.top) : "✗"}</span>
-      <span class="tag">vol ${Number(s.relativeVolume).toFixed(2)}×</span>
+      <span class="tag ${ob ? "on" : "off"}">Блок ордеров ${ob ? "@" + fmtPrice(ob.bottom) + "–" + fmtPrice(ob.top) : "✗"}</span>
+      <span class="tag">объём ${Number(s.relativeVolume).toFixed(2)}×</span>
       <span class="tag">RSI ${Number(s.rsi).toFixed(0)}</span>
       <span class="tag">ADX ${Number(s.adx).toFixed(0)}</span>
-      <span class="tag">${s.marketRegime ?? ""}</span>
-      <span class="tag">1D ${(s.htf1dBias || "unknown").replace("strong_", "s.").replace("_", " ")}</span>
-      ${s.session ? `<span class="tag ${s.session !== "OFF" ? "on" : "off"}">${s.session} KZ</span>` : ""}
-      ${s.fundingRatePct != null ? `<span class="tag ${s.fundingExtreme ? "hot" : ""}">funding ${s.fundingRatePct.toFixed(4)}%/8h${s.fundingExtreme ? " ⚠" : ""}</span>` : ""}
-      ${s.rangeLabel ? `<span class="tag ${s.rangeLabel === "DISCOUNT" || s.rangeLabel === "PREMIUM" ? "on" : ""}">${s.rangeLabel} ${(s.rangePosition * 100).toFixed(0)}%</span>` : ""}
+      <span class="tag">${uiLabel(s.marketRegime)}</span>
+      <span class="tag">Тренд 1D: ${uiLabel(s.htf1dBias || "unknown")}</span>
+      ${s.session ? `<span class="tag ${s.session !== "OFF" ? "on" : "off"}">${uiLabel(s.session)} · KZ</span>` : ""}
+      ${s.fundingRatePct != null ? `<span class="tag ${s.fundingExtreme ? "hot" : ""}">ставка финансирования ${s.fundingRatePct.toFixed(4)}%/8ч${s.fundingExtreme ? " ⚠" : ""}</span>` : ""}
+      ${s.rangeLabel ? `<span class="tag ${s.rangeLabel === "DISCOUNT" || s.rangeLabel === "PREMIUM" ? "on" : ""}">${uiLabel(s.rangeLabel)} ${(s.rangePosition * 100).toFixed(0)}%</span>` : ""}
     </div>
     <div class="sig-status">
       <span class="status-badge st-${s.status}">${s.status.replace("_", " ")}</span>
-      <span class="sig-time">generated ${fmtTime(s.generatedAt)} · ${s.timeframe}</span>
+      <span class="sig-time">создан ${fmtTime(s.generatedAt)} · ${s.timeframe}</span>
     </div>`;
   return card;
 }
@@ -963,13 +984,13 @@ function renderRecent() {
     <tr>
       <td>${fmtTime(s.generatedAt)}</td>
       <td><b>${s.symbol}</b></td>
-      <td class="${s.direction === "LONG" ? "dir-l" : "dir-s"}">${s.direction}</td>
+      <td class="${s.direction === "LONG" ? "dir-l" : "dir-s"}">${s.direction === "LONG" ? "ЛОНГ" : "ШОРТ"}</td>
       <td class="sig-quality q-${s.quality}">${s.quality} ${Number(s.score).toFixed(0)}</td>
       <td>${fmtPrice(s.triggerPrice)}</td>
       <td>${fmtPrice(s.takeProfit)}</td>
       <td>${fmtPrice(s.stopLoss)}</td>
       <td>1:${Number(s.riskReward).toFixed(2)}</td>
-      <td><span class="status-badge st-${s.status}">${s.status.replace("_", " ")}</span></td>
+      <td><span class="status-badge st-${s.status}">${uiLabel(s.status)}</span></td>
     </tr>`).join("");
 }
 
@@ -1012,19 +1033,19 @@ function perfFor(rangeDays) {
 function renderPerformance() {
   const p = perfFor(state.perfRange);
   $("pf-total").textContent = p.total;
-  $("pf-waiting").textContent = `${p.waiting} waiting · ${p.triggeredOpen} open`;
+  $("pf-waiting").textContent = `${p.waiting} ожидают · ${p.triggeredOpen} активны`;
   $("pf-resolved").textContent = p.resolved;
-  $("pf-split").textContent = `${p.wins}W / ${p.losses}L · ${p.expired} exp · ${p.ambiguous} amb · ${p.cancelled} canc`;
+  $("pf-split").textContent = `${p.wins} прибыль · ${p.losses} убыток · ${p.expired} истекло · ${p.ambiguous} неоднозначно · ${p.cancelled} отменено`;
   $("pf-winrate").textContent = p.winRate == null ? "—" + "" : p.winRate.toFixed(1) + "%";
-  $("pf-winrate-n").textContent = `based on ${p.wins} wins / ${p.resolved} resolved trades`;
+  $("pf-winrate-n").textContent = `по ${p.wins} прибыльным из ${p.resolved} закрытых сделок`;
   $("pf-pf").textContent = p.pf == null ? "—" : p.pf.toFixed(2);
   $("pf-rr").textContent = p.avgRr == null ? "—" : "1:" + p.avgRr.toFixed(2);
-  $("pf-score").textContent = p.avgScore == null ? "—" : `avg score ${p.avgScore.toFixed(1)}`;
+  $("pf-score").textContent = p.avgScore == null ? "—" : `средний балл ${p.avgScore.toFixed(1)}`;
 
   const st = state.performance;
   $("pf-streaks").textContent = st ? `${st.maxWinningStreak ?? 0} / ${st.maxLosingStreak ?? 0}` : "—";
   $("pf-times").textContent = st && st.avgTimeToTpMs != null
-    ? `avg→TP ${fmtDur(st.avgTimeToTpMs)} · avg→SL ${fmtDur(st.avgTimeToSlMs ?? null)}` : "—";
+    ? `среднее до тейк-профита ${fmtDur(st.avgTimeToTpMs)} · до стоп-лосса ${fmtDur(st.avgTimeToSlMs ?? null)}` : "—";
 
   const eng = state.performance || {};
   $("pf-expectancy").textContent = eng.expectancyR == null ? "—" : (eng.expectancyR > 0 ? "+" : "") + eng.expectancyR.toFixed(3) + "R";
@@ -1032,17 +1053,17 @@ function renderPerformance() {
   $("pf-sharpe").textContent = eng.sharpeR == null ? "—" : eng.sharpeR.toFixed(2);
   const slip = eng.slippage || {};
   $("pf-slip").textContent = slip.avgPct == null ? "—" : slip.avgPct.toFixed(3) + "%";
-  $("pf-slip-n").textContent = `trigger vs fill · ${slip.fills || 0} fills · max ${slip.maxPct == null ? "—" : slip.maxPct.toFixed(3) + "%"}`;
+  $("pf-slip-n").textContent = `триггер / исполнение · сделок: ${slip.fills || 0} · макс. ${slip.maxPct == null ? "—" : slip.maxPct.toFixed(3) + "%"}`;
   const mc = eng.monteCarlo;
   $("pf-mc").textContent = mc ? `${mc.terminalRp50 > 0 ? "+" : ""}${mc.terminalRp50}R` : "—";
-  $("pf-mc-sub").textContent = mc ? `bootstrap ${mc.paths}×${mc.tradesPerPath} trades (p5 ${mc.terminalRp5}R · p95 ${mc.terminalRp95}R)` : "needs ≥ 5 resolved trades";
+  $("pf-mc-sub").textContent = mc ? `моделирование ${mc.paths}×${mc.tradesPerPath} сделок (p5 ${mc.terminalRp5}R · p95 ${mc.terminalRp95}R)` : "нужно ≥ 5 закрытых сделок";
   $("pf-mcdd").textContent = mc ? "-" + mc.maxDDp95 + "R" : "—";
 
   const cal = eng.scoreCalibration || {};
   const ctbody = document.querySelector("#calibration-table tbody");
   ctbody.innerHTML = ["A+", "A", "B+"].map(q => {
     const c = cal[q];
-    if (!c) return `<tr><td class="sig-quality q-${q}">${q}</td><td colspan="6" class="muted">no data yet</td></tr>`;
+    if (!c) return `<tr><td class="sig-quality q-${q}">${q}</td><td colspan="6" class="muted">пока нет данных</td></tr>`;
     const ci = c.wilson95 || {};
     return `<tr>
       <td class="sig-quality q-${q}">${q}</td>
@@ -1072,8 +1093,8 @@ function drawEquityChart(sigs) {
   const resolved = sigs.filter(s => s.status === "WIN" || s.status === "LOSS")
     .sort((a, b) => (a.closedAt ?? 0) - (b.closedAt ?? 0));
   if (resolved.length < 2) {
-    box.innerHTML = `<div class="empty">Needs ≥ 2 resolved trades to plot
-      (currently ${resolved.length}). History accumulates as signals resolve.</div>`;
+    box.innerHTML = `<div class="empty">Для графика нужно ≥ 2 закрытых сделок
+      (сейчас ${resolved.length}). История будет пополняться по мере закрытия сигналов.</div>`;
     return;
   }
   const W = 560, H = 190, PAD = 28;
@@ -1095,7 +1116,7 @@ function drawEquityChart(sigs) {
   svg.appendChild(last);
   const label = svgEl("text", { x: W - PAD, y: Math.max(12, y(pts[pts.length - 1]) - 8),
     "text-anchor": "end", class: "bar-label" });
-  label.textContent = `${pts[pts.length - 1] >= 0 ? "+" : ""}${pts[pts.length - 1].toFixed(1)}R over ${pts.length} trades`;
+  label.textContent = `${pts[pts.length - 1] >= 0 ? "+" : ""}${pts[pts.length - 1].toFixed(1)}R за ${pts.length} сделок`;
   svg.appendChild(label);
   box.appendChild(svg);
 }
@@ -1113,7 +1134,7 @@ function drawQualityChart(p) {
     svg.appendChild(svgEl("rect", { x: pad, y: y0, width: Math.max(wl, 0), height: 20, rx: 3, fill: "var(--green)" }));
     svg.appendChild(svgEl("rect", { x: pad + wl, y: y0, width: Math.max(ll, 0), height: 20, rx: 3, fill: "var(--red)" }));
     svg.appendChild(svgEl("text", { x: pad + barW + 8, y: y0 + 14, class: "bar-label" })).textContent =
-      `${r.w}W/${r.l}L${r.wr != null ? ` · ${r.wr.toFixed(0)}%` : ""} (n=${r.n})`;
+      `П:${r.w} / У:${r.l}${r.wr != null ? ` · ${r.wr.toFixed(0)}%` : ""} (n=${r.n})`;
   });
   box.appendChild(svg);
 }
@@ -1125,11 +1146,11 @@ function drawDirectionChart(p) {
   [["LONG", p.long, "var(--green)"], ["SHORT", p.short, "var(--red)"]].forEach(([name, d], i) => {
     const y0 = 24 + i * rowH;
     const n = d.w + d.l || 1;
-    svg.appendChild(svgEl("text", { x: pad - 8, y: y0 + 14, "text-anchor": "end", class: "axis-label" })).textContent = name;
+    svg.appendChild(svgEl("text", { x: pad - 8, y: y0 + 14, "text-anchor": "end", class: "axis-label" })).textContent = name === "LONG" ? "ЛОНГ" : "ШОРТ";
     svg.appendChild(svgEl("rect", { x: pad, y: y0, width: barW, height: 20, rx: 3, fill: "var(--card-2)", stroke: "var(--line)" }));
     svg.appendChild(svgEl("rect", { x: pad, y: y0, width: Math.max((d.w / n) * barW, 0), height: 20, rx: 3, fill: d3color(name) }));
     svg.appendChild(svgEl("text", { x: pad + barW + 8, y: y0 + 14, class: "bar-label" })).textContent =
-      `${d.w}W/${d.l}L · ${d.wr == null ? "—" : d.wr.toFixed(0) + "%"} (n=${d.n})`;
+      `П:${d.w} / У:${d.l} · ${d.wr == null ? "—" : d.wr.toFixed(0) + "%"} (n=${d.n})`;
   });
   function d3color(name) { return name === "LONG" ? "var(--green)" : "var(--red)"; }
   box.appendChild(svg);
@@ -1145,7 +1166,7 @@ function drawOutcomeChart(p) {
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
   parts.forEach(([name, v, color], i) => {
     const y0 = 12 + i * rowH;
-    svg.appendChild(svgEl("text", { x: pad - 8, y: y0 + 13, "text-anchor": "end", class: "axis-label" })).textContent = name;
+    svg.appendChild(svgEl("text", { x: pad - 8, y: y0 + 13, "text-anchor": "end", class: "axis-label" })).textContent = uiLabel(name);
     svg.appendChild(svgEl("rect", { x: pad, y: y0, width: Math.max((v / total) * barW, 1), height: 17, rx: 3, fill: color, opacity: .85 }));
     svg.appendChild(svgEl("text", { x: pad + (v / total) * barW + 6, y: y0 + 13, class: "bar-label" })).textContent = v;
   });
@@ -1163,14 +1184,14 @@ function renderHistory() {
   rows.sort((a, b) => b.generatedAt - a.generatedAt);
   const tbody = document.querySelector("#history-table tbody");
   $("history-empty").classList.toggle("hidden", rows.length > 0);
-  $("history-count").textContent = `${rows.length} signal(s) shown of ${state.signals.length} total`;
+  $("history-count").textContent = `Показано сигналов: ${rows.length} из ${state.signals.length}`;
   tbody.innerHTML = rows.slice(0, 300).map(s => {
     const dur = s.closedAt && s.triggeredAt ? s.closedAt - s.triggeredAt :
       (s.closedAt ? s.closedAt - s.generatedAt : null);
     return `<tr>
       <td>${fmtTime(s.generatedAt)}</td>
       <td><b>${s.symbol}</b></td>
-      <td class="${s.direction === "LONG" ? "dir-l" : "dir-s"}">${s.direction}</td>
+      <td class="${s.direction === "LONG" ? "dir-l" : "dir-s"}">${s.direction === "LONG" ? "ЛОНГ" : "ШОРТ"}</td>
       <td>${Number(s.score).toFixed(1)}</td>
       <td class="sig-quality q-${s.quality}">${s.quality}</td>
       <td>${fmtPrice(s.triggerPrice)}</td>
@@ -1178,7 +1199,7 @@ function renderHistory() {
       <td>${fmtPrice(s.takeProfit)}</td>
       <td>${fmtPrice(s.stopLoss)}</td>
       <td>1:${Number(s.riskReward).toFixed(2)}</td>
-      <td><span class="status-badge st-${s.status}">${s.status.replace("_", " ")}</span></td>
+      <td><span class="status-badge st-${s.status}">${uiLabel(s.status)}</span></td>
       <td>${s.rMultiple != null ? (s.rMultiple > 0 ? "+" : "") + Number(s.rMultiple).toFixed(2) + "R" : "—"}</td>
       <td>${fmtDur(dur)}</td>
     </tr>`;
@@ -1191,10 +1212,57 @@ function renderLogs() {
   $("log-box").innerHTML = tail.length
     ? tail.map(l => {
         const cls = l.level === "error" ? "lv-error" : l.level === "warn" ? "lv-warn" : "lv-info";
-        return `<span class="${cls}">[${fmtTime(l.ts)}] [${String(l.level).toUpperCase().padEnd(5)}] ${escapeHtml(l.msg)}</span>`;
+        const level = l.level === "error" ? "ОШИБ" : l.level === "warn" ? "ПРЕД" : "ИНФО";
+        return `<span class="${cls}">[${fmtTime(l.ts)}] [${level}] ${escapeHtml(translateLogMessage(l.msg))}</span>`;
       }).join("
 ")
     : "—";
+}
+
+function translateLogMessage(message) {
+  const phrases = [
+    ["no qualifying setups this scan -- zero signals generated", "На этом сканировании подходящих конфигураций нет — сигналы не созданы"],
+    ["no valid symbol data -- marking scan FAILED, retaining previous data", "Нет корректных данных по инструментам — сканирование завершилось ошибкой, сохранены предыдущие данные"],
+    ["scan FAILED -- retaining previous dashboard data", "Ошибка сканирования — сохранены предыдущие данные панели"],
+    ["immutability violation reverted:", "Нарушение неизменности отменено:"],
+    ["payload validation:", "Проверка данных:"],
+    ["universe build failed:", "Не удалось сформировать набор инструментов:"],
+    ["derivatives unavailable (funding):", "Данные ставок финансирования недоступны:"],
+    ["derivatives: funding rates for", "Данные ставок финансирования для"],
+    ["klines failed for", "Не удалось загрузить свечи для"],
+    ["klines collected for", "Свечи загружены для"],
+    ["rebuild skipped:", "сборка пропущена:"],
+    ["invalid new signal", "Некорректный новый сигнал"],
+    ["dry run -- no files written", "Пробный запуск — файлы не записаны"],
+    ["SCAN COMPLETE", "СКАНИРОВАНИЕ ЗАВЕРШЕНО"],
+    ["scan start", "Запуск сканирования"],
+    ["scheduled=", "по расписанию="],
+    [" actual=", " фактически="],
+    ["(jitter ", "(отклонение "],
+    ["universe:", "Набор инструментов:"],
+    ["symbols selected from", "инструментов выбрано из"],
+    ["USDT perp candidates", "кандидатов бессрочных контрактов USDT"],
+    ["symbols scanned", "инструментов просканировано"],
+    ["valid,", "корректно,"],
+    ["data failures,", "ошибок данных,"],
+    ["signals generated", "сигналов создано"],
+    ["rejected ", "Отклонено "],
+    ["HTF conflict", "конфликт старших таймфреймов"],
+    ["HTF not aligned", "старшие таймфреймы не согласованы"],
+    ["4H regime", "режим 4H"],
+    ["RANGING", "БОКОВОЕ ДВИЖЕНИЕ"],
+    ["relVol", "относительный объём"],
+    ["volatility out of band", "волатильность вне допустимого диапазона"],
+    ["outside", "вне диапазона"],
+    ["< min", "< минимум"],
+    ["and not emerging", "и тренд не формируется"],
+    ["no CHoCH/BOS after sweep", "после снятия ликвидности нет CHoCH/BOS"],
+    ["no displacement after structure event", "после изменения структуры нет импульса"],
+    ["no liquidity sweep in window", "нет снятия ликвидности в заданном интервале"],
+    ["late entry", "поздний вход"],
+  ];
+  return phrases.reduce((text, [from, to]) => text.replaceAll(from, to), String(message))
+    .replace(/(strong_bullish|strong_bearish|bullish|bearish|neutral)/g, uiLabel);
 }
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g,
   c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1270,29 +1338,29 @@ $("csv-export").addEventListener("click", () => {
 /* Rejection funnel: turns "0 signals" from an unexplained silence into an
  * auditable chain. Reads the stable stage codes the engine now emits. */
 const FUNNEL_LABELS = {
-  data_incomplete: "Data incomplete",
-  htf_conflict: "4H + 1H directly oppose",
-  htf_not_aligned: "Higher timeframes not aligned",
-  bias1d_conflict: "1D bias conflicts",
-  regime_ranging: "4H regime is RANGING",
-  volatility_out_of_band: "ATR% outside band",
-  momentum_adx_low: "ADX too low (no emerging trend)",
-  momentum_rsi_out_of_band: "RSI outside band",
-  volume_thin: "Relative volume below minimum",
-  no_liquidity_sweep: "No liquidity sweep in window",
-  no_structure_event: "No CHoCH/BOS after the sweep",
-  no_displacement: "No displacement after structure",
-  no_fvg_or_order_block: "No FVG and no order block",
-  late_entry: "Late entry (price already ran)",
-  risk_model_rejected: "Risk model rejected (SL/TP/RR/cost)",
-  entry_blocked_by_structure: "Entry too close to opposing structure",
-  funding_extreme: "Funding extreme (crowd positioned)",
-  score_below_threshold: "Confluence score below threshold",
-  rr_below_min: "Risk/reward below minimum",
-  duplicate_active: "Duplicate of an active signal",
-  symbol_cooldown: "Symbol in cooldown",
-  duplicate_setup_hash: "Identical setup already seen",
-  max_active_signals: "Active-signal cap reached",
+  data_incomplete: "Неполные данные",
+  htf_conflict: "Тренды 4H и 1H направлены противоположно",
+  htf_not_aligned: "Старшие таймфреймы не согласованы",
+  bias1d_conflict: "Тренд 1D противоречит направлению",
+  regime_ranging: "Боковое движение на 4H",
+  volatility_out_of_band: "ATR% вне допустимого диапазона",
+  momentum_adx_low: "Слишком низкий ADX (тренд не формируется)",
+  momentum_rsi_out_of_band: "RSI вне допустимого диапазона",
+  volume_thin: "Относительный объём ниже минимума",
+  no_liquidity_sweep: "Нет снятия ликвидности в заданном интервале",
+  no_structure_event: "После снятия ликвидности нет CHoCH/BOS",
+  no_displacement: "После изменения структуры нет импульса",
+  no_fvg_or_order_block: "Нет FVG и блока ордеров",
+  late_entry: "Поздний вход (цена уже прошла уровень)",
+  risk_model_rejected: "Отклонено моделью риска (SL/TP/RR/издержки)",
+  entry_blocked_by_structure: "Вход слишком близко к противоположной структуре",
+  funding_extreme: "Экстремальная ставка финансирования (перекос позиций)",
+  score_below_threshold: "Оценка конъюнкции ниже порога",
+  rr_below_min: "Соотношение риска и прибыли ниже минимума",
+  duplicate_active: "Дубликат активного сигнала",
+  symbol_cooldown: "Для символа действует период ожидания",
+  duplicate_setup_hash: "Такая же конфигурация уже встречалась",
+  max_active_signals: "Достигнут лимит активных сигналов",
 };
 
 function renderFunnel() {
@@ -1313,8 +1381,8 @@ function renderFunnel() {
   const evaluated = (ls.symbolsValid ?? 0) * 2;
   const total = funnel.reduce((a, r) => a + (r.rejected || 0), 0);
   $("funnel-intro").textContent =
-    `${evaluated || total} direction-evaluations across ${ls.symbolsValid ?? 0} symbols · ` +
-    `${total} rejected · ${ls.signalsGenerated ?? 0} published`;
+    `${evaluated || total} проверок направлений по ${ls.symbolsValid ?? 0} символам · ` +
+    `отклонено: ${total} · опубликовано: ${ls.signalsGenerated ?? 0}`;
 
   let remaining = evaluated || total;
   for (const row of funnel) {
