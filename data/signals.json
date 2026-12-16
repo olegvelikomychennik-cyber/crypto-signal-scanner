@@ -1,4 +1,88 @@
 {
-  "generatedAt": 1797383861310,
-  "signals": []
+  "generatedAt": 1797387263452,
+  "signals": [
+    {
+      "id": "SIG-dfdb36425d",
+      "symbol": "PIEVERSEUSDT",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "quality": "B+",
+      "score": 84.5,
+      "components": {
+        "htfAlignment": 12.0,
+        "marketStructure": 15.0,
+        "liquiditySmc": 17.5,
+        "momentum": 15.0,
+        "volume": 10.0,
+        "volatility": 5,
+        "riskReward": 10.0
+      },
+      "generatedAt": 1797387263452,
+      "signalCandleCloseTime": 1797387299999,
+      "triggerPrice": 4.5228789994,
+      "entryPrice": null,
+      "entryZone": [
+        4.4959840023,
+        4.5228789994
+      ],
+      "currentPrice": 4.4289,
+      "currentPriceAt": 1797387263452,
+      "currentPriceSource": "scan",
+      "stopLoss": 4.3683050029,
+      "takeProfit": 4.9897,
+      "riskReward": 3.02,
+      "invalidationLevel": 4.3952,
+      "targetKind": "swing_high",
+      "marketRegime": "TRENDING_UP",
+      "htf1dBias": "strong_bullish",
+      "htf4hBias": "strong_bullish",
+      "htf1hBias": "neutral",
+      "session": "ASIA",
+      "fundingRatePct": 0.02848,
+      "fundingExtreme": false,
+      "openInterest": null,
+      "rangePosition": 0.276,
+      "rangeLabel": "DISCOUNT",
+      "structure": {
+        "event": "CHoCH_up",
+        "ageBars": 2,
+        "level": 4.4583
+      },
+      "liquiditySweep": {
+        "type": "bullish",
+        "level": 4.4016,
+        "barsAgo": 2
+      },
+      "bos": false,
+      "choch": true,
+      "displacement": true,
+      "fvg": {
+        "bottom": 4.4199,
+        "top": 4.4551,
+        "fresh": false,
+        "mitigatedBarsAgo": 0
+      },
+      "orderBlock": {
+        "bottom": 4.3694,
+        "top": 4.4217,
+        "fresh": true,
+        "mitigatedBarsAgo": null
+      },
+      "rsi": 48.94,
+      "adx": 16.62,
+      "atr": 0.0537899942,
+      "atrPercent": 1.2145,
+      "relativeVolume": 2.095,
+      "vwap": 4.4403687221,
+      "status": "WAITING_TRIGGER",
+      "expiryAt": 1797398063452,
+      "tradeMaxDurationMs": 14400000,
+      "triggeredAt": null,
+      "closedAt": null,
+      "outcome": null,
+      "rMultiple": null,
+      "dataSource": "binance-futures-mirror",
+      "updatedAt": 1797387263452
+    }
+  ]
 }
