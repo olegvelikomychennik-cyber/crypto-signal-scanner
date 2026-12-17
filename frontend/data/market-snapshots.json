@@ -6664,5 +6664,71 @@
         "rank": 10
       }
     ]
+  },
+  {
+    "ts": 1797487650053,
+    "universeSize": 100,
+    "source": "binance-futures-mirror",
+    "breadth": {
+      "TRENDING_UP": 20,
+      "TRENDING_DOWN": 34,
+      "RANGING": 34,
+      "MIXED": 12
+    },
+    "activeSignals": 0,
+    "signalsGenerated": 0,
+    "avgScore": null,
+    "topVolume": [
+      {
+        "symbol": "BTCUSDT",
+        "quoteVolume": 16770849910.99,
+        "rank": 1
+      },
+      {
+        "symbol": "ETHUSDT",
+        "quoteVolume": 8361286751.19,
+        "rank": 2
+      },
+      {
+        "symbol": "SOLUSDT",
+        "quoteVolume": 1234524885.62,
+        "rank": 3
+      },
+      {
+        "symbol": "ZECUSDT",
+        "quoteVolume": 1105321518.13,
+        "rank": 4
+      },
+      {
+        "symbol": "HYPEUSDT",
+        "quoteVolume": 573565629.8,
+        "rank": 5
+      },
+      {
+        "symbol": "XRPUSDT",
+        "quoteVolume": 512733433.78,
+        "rank": 6
+      },
+      {
+        "symbol": "FRAXUSDT",
+        "quoteVolume": 446269663.73,
+        "rank": 7
+      },
+      {
+        "symbol": "POWERUSDT",
+        "quoteVolume": 443869965.44,
+        "rank": 8
+      },
+      {
+        "symbol": "CLOUSDT",
+        "quoteVolume": 314547686.07,
+        "rank": 9
+      },
+      {
+        "symbol": "EDENUSDT",
+        "quoteVolume": 270140385.82,
+        "rank": 10
+      }
+    ]
   }
 ]
