@@ -8116,5 +8116,71 @@
         "rank": 10
       }
     ]
+  },
+  {
+    "ts": 1797557230064,
+    "universeSize": 100,
+    "source": "binance-futures-mirror",
+    "breadth": {
+      "TRENDING_UP": 23,
+      "TRENDING_DOWN": 35,
+      "RANGING": 24,
+      "MIXED": 18
+    },
+    "activeSignals": 0,
+    "signalsGenerated": 0,
+    "avgScore": null,
+    "topVolume": [
+      {
+        "symbol": "BTCUSDT",
+        "quoteVolume": 14623177577.4,
+        "rank": 1
+      },
+      {
+        "symbol": "ETHUSDT",
+        "quoteVolume": 9274872819.16,
+        "rank": 2
+      },
+      {
+        "symbol": "SOLUSDT",
+        "quoteVolume": 1246939379.2,
+        "rank": 3
+      },
+      {
+        "symbol": "ZECUSDT",
+        "quoteVolume": 933377760.38,
+        "rank": 4
+      },
+      {
+        "symbol": "XRPUSDT",
+        "quoteVolume": 538982753.95,
+        "rank": 5
+      },
+      {
+        "symbol": "HYPEUSDT",
+        "quoteVolume": 536381525.73,
+        "rank": 6
+      },
+      {
+        "symbol": "NOTUSDT",
+        "quoteVolume": 497782877.15,
+        "rank": 7
+      },
+      {
+        "symbol": "JASMYUSDT",
+        "quoteVolume": 377496442.51,
+        "rank": 8
+      },
+      {
+        "symbol": "INITUSDT",
+        "quoteVolume": 342009422.08,
+        "rank": 9
+      },
+      {
+        "symbol": "1000PEPEUSDT",
+        "quoteVolume": 300833660.04,
+        "rank": 10
+      }
+    ]
   }
 ]
