@@ -11614,5 +11614,71 @@
         "rank": 10
       }
     ]
+  },
+  {
+    "ts": 1797702584284,
+    "universeSize": 100,
+    "source": "binance-futures-mirror",
+    "breadth": {
+      "TRENDING_UP": 38,
+      "TRENDING_DOWN": 19,
+      "RANGING": 9,
+      "MIXED": 34
+    },
+    "activeSignals": 0,
+    "signalsGenerated": 0,
+    "avgScore": null,
+    "topVolume": [
+      {
+        "symbol": "BTCUSDT",
+        "quoteVolume": 9326515760.3,
+        "rank": 1
+      },
+      {
+        "symbol": "ETHUSDT",
+        "quoteVolume": 8392405373.92,
+        "rank": 2
+      },
+      {
+        "symbol": "SOLUSDT",
+        "quoteVolume": 1322208222.45,
+        "rank": 3
+      },
+      {
+        "symbol": "ZECUSDT",
+        "quoteVolume": 698243752.67,
+        "rank": 4
+      },
+      {
+        "symbol": "MMTUSDT",
+        "quoteVolume": 637220980.43,
+        "rank": 5
+      },
+      {
+        "symbol": "INITUSDT",
+        "quoteVolume": 623176711.54,
+        "rank": 6
+      },
+      {
+        "symbol": "XRPUSDT",
+        "quoteVolume": 433296940.58,
+        "rank": 7
+      },
+      {
+        "symbol": "EDENUSDT",
+        "quoteVolume": 313731392.2,
+        "rank": 8
+      },
+      {
+        "symbol": "HYPEUSDT",
+        "quoteVolume": 302939371.06,
+        "rank": 9
+      },
+      {
+        "symbol": "RIVERUSDT",
+        "quoteVolume": 282285041.43,
+        "rank": 10
+      }
+    ]
   }
 ]
