@@ -1,5 +1,5 @@
 {
-  "generatedAt": 1797732104299,
+  "generatedAt": 1797734639599,
   "signals": [
     {
       "id": "SIG-dfdb36425d",
@@ -25,8 +25,8 @@
         4.4959840023,
         4.5228789994
       ],
-      "currentPrice": 3.611,
-      "currentPriceAt": 1797731999999,
+      "currentPrice": 3.5996,
+      "currentPriceAt": 1797733799999,
       "currentPriceSource": "scan",
       "stopLoss": 4.3683050029,
       "takeProfit": 4.9897,
