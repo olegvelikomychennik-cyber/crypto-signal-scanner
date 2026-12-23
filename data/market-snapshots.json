@@ -18346,5 +18346,71 @@
         "rank": 10
       }
     ]
+  },
+  {
+    "ts": 1798020657974,
+    "universeSize": 100,
+    "source": "binance-futures-mirror",
+    "breadth": {
+      "TRENDING_UP": 24,
+      "TRENDING_DOWN": 32,
+      "RANGING": 16,
+      "MIXED": 28
+    },
+    "activeSignals": 0,
+    "signalsGenerated": 0,
+    "avgScore": null,
+    "topVolume": [
+      {
+        "symbol": "BTCUSDT",
+        "quoteVolume": 15364487259.78,
+        "rank": 1
+      },
+      {
+        "symbol": "ETHUSDT",
+        "quoteVolume": 8281017476.52,
+        "rank": 2
+      },
+      {
+        "symbol": "ZECUSDT",
+        "quoteVolume": 3353868374.83,
+        "rank": 3
+      },
+      {
+        "symbol": "SOLUSDT",
+        "quoteVolume": 1482874873.95,
+        "rank": 4
+      },
+      {
+        "symbol": "SKYAIUSDT",
+        "quoteVolume": 627076597.35,
+        "rank": 5
+      },
+      {
+        "symbol": "HYPEUSDT",
+        "quoteVolume": 625488950.86,
+        "rank": 6
+      },
+      {
+        "symbol": "INITUSDT",
+        "quoteVolume": 623439816.1,
+        "rank": 7
+      },
+      {
+        "symbol": "XRPUSDT",
+        "quoteVolume": 597070361.09,
+        "rank": 8
+      },
+      {
+        "symbol": "HOMEUSDT",
+        "quoteVolume": 496714278.95,
+        "rank": 9
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "quoteVolume": 334557687.95,
+        "rank": 10
+      }
+    ]
   }
 ]
