@@ -1,71 +1,5 @@
 [
   {
-    "ts": 1797691040816,
-    "universeSize": 100,
-    "source": "binance-futures-mirror",
-    "breadth": {
-      "TRENDING_UP": 37,
-      "TRENDING_DOWN": 18,
-      "RANGING": 12,
-      "MIXED": 33
-    },
-    "activeSignals": 0,
-    "signalsGenerated": 0,
-    "avgScore": null,
-    "topVolume": [
-      {
-        "symbol": "BTCUSDT",
-        "quoteVolume": 12127182847.65,
-        "rank": 1
-      },
-      {
-        "symbol": "ETHUSDT",
-        "quoteVolume": 10141407496.83,
-        "rank": 2
-      },
-      {
-        "symbol": "SOLUSDT",
-        "quoteVolume": 1457343096.31,
-        "rank": 3
-      },
-      {
-        "symbol": "ZECUSDT",
-        "quoteVolume": 863006873.08,
-        "rank": 4
-      },
-      {
-        "symbol": "MMTUSDT",
-        "quoteVolume": 507234566.23,
-        "rank": 5
-      },
-      {
-        "symbol": "XRPUSDT",
-        "quoteVolume": 490537633.38,
-        "rank": 6
-      },
-      {
-        "symbol": "EDENUSDT",
-        "quoteVolume": 443173650.58,
-        "rank": 7
-      },
-      {
-        "symbol": "INITUSDT",
-        "quoteVolume": 435276992.99,
-        "rank": 8
-      },
-      {
-        "symbol": "LISTAUSDT",
-        "quoteVolume": 358290529.48,
-        "rank": 9
-      },
-      {
-        "symbol": "HYPEUSDT",
-        "quoteVolume": 356015035.01,
-        "rank": 10
-      }
-    ]
-  },
-  {
     "ts": 1797693401755,
     "universeSize": 100,
     "source": "binance-futures-mirror",
@@ -19003,6 +18937,72 @@
       {
         "symbol": "BANKUSDT",
         "quoteVolume": 282823513.07,
+        "rank": 10
+      }
+    ]
+  },
+  {
+    "ts": 1798588641299,
+    "universeSize": 100,
+    "source": "binance-futures-mirror",
+    "breadth": {
+      "TRENDING_UP": 30,
+      "TRENDING_DOWN": 26,
+      "RANGING": 31,
+      "MIXED": 13
+    },
+    "activeSignals": 0,
+    "signalsGenerated": 0,
+    "avgScore": null,
+    "topVolume": [
+      {
+        "symbol": "BTCUSDT",
+        "quoteVolume": 9216659303.53,
+        "rank": 1
+      },
+      {
+        "symbol": "ETHUSDT",
+        "quoteVolume": 5779450004.89,
+        "rank": 2
+      },
+      {
+        "symbol": "MAGMAUSDT",
+        "quoteVolume": 2854073640.54,
+        "rank": 3
+      },
+      {
+        "symbol": "ZECUSDT",
+        "quoteVolume": 1662731995.04,
+        "rank": 4
+      },
+      {
+        "symbol": "HYPEUSDT",
+        "quoteVolume": 739001889.3,
+        "rank": 5
+      },
+      {
+        "symbol": "SOLUSDT",
+        "quoteVolume": 682507000.33,
+        "rank": 6
+      },
+      {
+        "symbol": "HOMEUSDT",
+        "quoteVolume": 379279982.87,
+        "rank": 7
+      },
+      {
+        "symbol": "SKYAIUSDT",
+        "quoteVolume": 337834224.0,
+        "rank": 8
+      },
+      {
+        "symbol": "XRPUSDT",
+        "quoteVolume": 332682728.54,
+        "rank": 9
+      },
+      {
+        "symbol": "BANKUSDT",
+        "quoteVolume": 282356283.17,
         "rank": 10
       }
     ]
